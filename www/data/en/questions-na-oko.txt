@@ -1,4 +1,4 @@
-# Questions for the game "Guess the Number".
+# Questions for the game "Ballpark".
 #
 # How to add a question: add one line in the format:
 #   Question | answer | unit | fun fact
