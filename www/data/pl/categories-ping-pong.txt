@@ -60,7 +60,6 @@ Waluty
 Rzeczy w sypialni
 Rzeczy w ogrodzie
 Rzeczy w biurze
-Rzeczy w samochodzie
 Rzeczy w torebce
 Rzeczy w apteczce
 Sprzęty AGD
@@ -75,13 +74,9 @@ Rzeczy z drewna
 Rzeczy ze szkła
 Rzeczy, które mają koła
 Rzeczy, które mają ekran
-Rzeczy, które są czerwone
-Rzeczy, które są żółte
-Rzeczy, które są białe
 Rzeczy, które są okrągłe
 Rzeczy, które są zimne
 Rzeczy, które robią hałas
-Rzeczy, które ładnie pachną
 Rzeczy, które łatwo zgubić
 Baśnie i bajki
 Postacie z kreskówek
@@ -105,20 +100,14 @@ Kluby piłkarskie
 Sporty zimowe
 Gry z piłką
 Hobby
-Zabawy podwórkowe
 Rzeczy na biwak
 Przedmioty szkolne
 Pierwiastki chemiczne
-Kształty i figury
 Kolory i odcienie
 Jednostki miary
 Imiona żeńskie
 Imiona męskie
 Imiona na literę A
-Słowa, które rymują się z „kot”
-Słowa zaczynające się od „prz”
-Emocje i uczucia
-Cechy charakteru
 Zjawiska pogodowe
 Wymówki na spóźnienie
 Rzeczy, które zabiera się na wakacje
@@ -130,3 +119,7 @@ Sieci sklepów i restauracji
 Aplikacje i strony internetowe
 Marki ubrań i butów
 Lektury szkolne
+Miasta w USA
+Miasta w Europie
+Miasta w Azji
+Miasta na całym świecie
