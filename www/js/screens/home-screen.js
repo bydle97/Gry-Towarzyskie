@@ -14,6 +14,7 @@ import { navigate } from '../core/router.js';
 import { getPlayerNames } from '../core/session.js';
 import { isNative } from '../core/native.js';
 import { createInstallHelp } from '../components/install-help.js';
+import { createSupportPanel } from '../components/support-button.js';
 import { createLanguageSwitcher } from '../components/language-switcher.js';
 import { mountPlayerListEditor } from '../components/player-list-editor.js';
 
@@ -35,6 +36,12 @@ export function renderHomeScreen({ container }) {
   const installHelp = createInstallHelp({ native: isNative() });
   if (installHelp) {
     container.append(installHelp);
+  }
+
+  // Przycisk „Postaw kawę” — tylko gdy w core/support.js jest adres strony.
+  const supportPanel = createSupportPanel();
+  if (supportPanel) {
+    container.append(supportPanel);
   }
 
   mountPlayerListEditor({

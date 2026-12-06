@@ -142,6 +142,27 @@ if (install) {
   check('APK → ukryj', show({ native: true, standalone: false }) === false);
 }
 
+// 5. Przycisk „Postaw kawę” (www/js/core/support.js): pokazujemy go tylko z
+//    poprawnym adresem https://buycoffee.to/…, a bez adresu nie ma przycisku.
+let support = null;
+try {
+  support = await import(new URL('js/core/support.js', WWW).href);
+} catch (error) {
+  check('www/js/core/support.js istnieje', false, error.code ?? error.message);
+}
+
+if (support) {
+  const link = support.getSupportUrl;
+  check('pusty adres → brak przycisku', link('') === null);
+  check('adres buycoffee.to → przycisk', link('https://buycoffee.to/gry-towarzyskie') === 'https://buycoffee.to/gry-towarzyskie');
+  check('adres z www i ukośnikiem na końcu → przycisk', link('https://www.buycoffee.to/gry/') === 'https://www.buycoffee.to/gry/');
+  check('sama strona główna buycoffee.to → brak przycisku', link('https://buycoffee.to/') === null);
+  check('http (bez szyfrowania) → brak przycisku', link('http://buycoffee.to/gry') === null);
+  check('inna domena → brak przycisku', link('https://buycoffee.to.example.com/gry') === null);
+  check('śmieci zamiast adresu → brak przycisku', link('nie-adres') === null);
+  check('domyślny adres z pliku jest pusty albo poprawny', support.SUPPORT_URL === '' || link(support.SUPPORT_URL) !== null);
+}
+
 let failed = 0;
 for (const { name, ok, details } of results) {
   if (!ok) {

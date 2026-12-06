@@ -27,6 +27,10 @@
   "install.android.1": "Dotknij menu ⋮ w prawym górnym rogu Chrome.",
   "install.android.2": "Wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.",
   "install.after": "Potem uruchamiaj grę z ikony na ekranie telefonu. Działa także w trybie samolotowym.",
+  "support.aria": "Wsparcie autora",
+  "support.text": "Podobają się gry? Możesz wesprzeć ich rozwój, stawiając kawę.",
+  "support.button": "☕ Postaw kawę",
+  "support.note": "Otworzy się strona buycoffee.to (potrzebny internet).",
 
   "router.missingTitle": "Ekran niedostępny",
   "router.missingHeading": "Ten ekran nie jest dostępny",
