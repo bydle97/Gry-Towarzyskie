@@ -13,7 +13,7 @@
  */
 
 // <generated> — lista plików i wersja: node tools/update-sw.mjs (nie edytuj ręcznie)
-const CACHE_VERSION = '2e02aecbd7a1';
+const CACHE_VERSION = 'baf533edd36b';
 const PRECACHE = [
   'css/base.css',
   'css/components.css',

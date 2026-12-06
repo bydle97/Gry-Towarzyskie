@@ -8,7 +8,7 @@
  */
 
 /** Adres strony wsparcia, np. 'https://buycoffee.to/nazwa'. Pusty = bez przycisku. */
-export const SUPPORT_URL = '';
+export const SUPPORT_URL = 'https://buycoffee.to/gry-towarzyskie';
 
 const ALLOWED_HOSTS = new Set(['buycoffee.to', 'www.buycoffee.to']);
 
