@@ -4,7 +4,14 @@
  */
 import { getGameById, getGameTranslationKeys } from './core/games-registry.js';
 import { checkTranslations, init as initI18n, onLanguageChange, t } from './core/i18n.js';
-import { initRouter, navigate, refreshCurrentScreen, registerScreen } from './core/router.js';
+import { onSystemBack } from './core/native.js';
+import {
+  handleSystemBack,
+  initRouter,
+  navigate,
+  refreshCurrentScreen,
+  registerScreen,
+} from './core/router.js';
 import { renderHomeScreen } from './screens/home-screen.js';
 import { renderDetailsScreen } from './screens/details-screen.js';
 import { renderGameScreen } from './screens/game-screen.js';
@@ -68,6 +75,10 @@ async function start() {
     refreshCurrentScreen();
   });
 
+  // Przycisk „wstecz” Androida (tylko w APK; w przeglądarce no-op): w grze okno
+  // „Zakończyć grę?”, poza grą krok wstecz, na ekranie głównym zamknięcie aplikacji.
+  onSystemBack(handleSystemBack);
+
   applyStaticTexts();
   navigate('home', {}, { reset: true });
 }
@@ -78,7 +89,10 @@ start().catch((error) => {
   const container = document.getElementById('app');
 
   if (container) {
-    // Komunikat awaryjny przed/bez i18n — aplikacja nie ma wtedy tłumaczeń.
-    container.textContent = 'Nie udało się uruchomić aplikacji. Odśwież stronę.';
+    // Komunikat awaryjny przed/bez i18n — aplikacja nie ma wtedy tłumaczeń,
+    // więc tekst jest wprost, w obu językach. Częsta przyczyna: brak serwera.
+    container.textContent =
+      'Nie udało się uruchomić aplikacji. Odśwież stronę. Aplikację trzeba otworzyć przez serwer (adres strony), a nie z pliku. ' +
+      '/ The app failed to start. Reload the page. Open it through a web server (a page address), not as a file.';
   }
 });

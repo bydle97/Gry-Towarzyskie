@@ -184,6 +184,30 @@ export function back() {
 }
 
 /**
+ * Systemowy „wstecz” spoza przeglądarki (przycisk / gest Androida w aplikacji,
+ * core/native.js). Idzie tą samą drogą co gest w przeglądarce: history.back()
+ * i popstate, więc na ekranie gry pokaże się okno „Zakończyć grę?”, a poza grą
+ * nastąpi krok wstecz.
+ * @returns {boolean} false na ekranie głównym (nie ma dokąd wrócić: aplikacja
+ *   może się zamknąć); true, gdy „wstecz” zostało obsłużone
+ */
+export function handleSystemBack() {
+  if (exitPrompt) {
+    // Okno „Zakończyć grę?” jest już otwarte: czekamy na wybór w oknie.
+    return true;
+  }
+  if (historyStack.length === 0) {
+    return false;
+  }
+  try {
+    window.history.back();
+  } catch (error) {
+    renderRoute(historyStack.pop());
+  }
+  return true;
+}
+
+/**
  * Przerysowuje bieżący ekran bez zmiany historii (np. po zmianie języka).
  * @returns {boolean} false, gdy żaden ekran nie jest jeszcze pokazany
  */
@@ -365,8 +389,19 @@ function renderRoute(route, { scrollToTop = true } = {}) {
   currentRoute = route;
 
   clear(shell.container);
-  const screenElement = el('section', { class: 'screen', dataset: { screen: route.name } });
+  const gameId = typeof route.params?.gameId === 'string' ? route.params.gameId : null;
+  const screenElement = el('section', {
+    class: 'screen',
+    dataset: gameId ? { screen: route.name, game: gameId } : { screen: route.name },
+  });
   shell.container.append(screenElement);
+  // Motyw gry (czcionka i akcent z css/themes.css): na <body>, żeby objął też
+  // nagłówek aplikacji. Poza szczegółami i ekranem gry atrybutu nie ma (motyw HUB-a).
+  if (gameId) {
+    document.body.dataset.game = gameId;
+  } else {
+    delete document.body.dataset.game;
+  }
 
   const screen = screens.get(route.name);
   shell.titleElement.textContent = resolveTitle(screen, route.params);
@@ -386,7 +421,31 @@ function renderRoute(route, { scrollToTop = true } = {}) {
 
   if (scrollToTop) {
     window.scrollTo(0, 0);
+    focusScreenTitle(screenElement);
   }
+}
+
+/**
+ * Po przejściu na nowy ekran przenosi focus na jego tytuł, żeby czytnik ekranu
+ * ogłosił nowy ekran (inaczej focus zostaje na usuniętym elemencie). Tytułem jest
+ * nagłówek aplikacji albo — gdy ten jest ukryty (ekran główny) — pierwszy
+ * nagłówek ekranu. tabindex="-1": focus z kodu, ale bez miejsca w kolejności Tab.
+ * Przy odświeżeniu bieżącego ekranu (zmiana języka) focus zostaje tam, gdzie był.
+ * @param {HTMLElement} screenElement
+ */
+function focusScreenTitle(screenElement) {
+  const target =
+    shell.header && !shell.header.hidden
+      ? shell.titleElement
+      : screenElement.querySelector('h1, h2');
+
+  if (!target) {
+    return;
+  }
+  if (!target.hasAttribute('tabindex')) {
+    target.setAttribute('tabindex', '-1');
+  }
+  target.focus({ preventScroll: true });
 }
 
 function resolveTitle(screen, params) {

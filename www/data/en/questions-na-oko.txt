@@ -1,34 +1,125 @@
 # Questions for the game "Ballpark".
 #
-# How to add a question: add one line in this format:
-#   Question | answer | unit
-# - the answer must be a whole number (it may be negative),
+# How to add a question: add one line in the format:
+#   Question | answer | unit | fun fact
+# - the answer is a whole number (may be negative), with no commas or dots,
 # - the unit is optional, e.g. "eggs", "km"; you can leave it out,
-# - the question MUST NOT contain the | character (it separates the fields),
-# - spaces around the | character are ignored,
+# - the fun fact is optional: a few sentences read out after the answer
+#   (e.g. which river it was); with no unit leave the field empty: "| 1893 | | Fun fact",
+# - the question and fun fact MUST NOT contain the | character (it separates fields),
+# - spaces around | are ignored,
 # - empty lines and lines starting with # are ignored,
 # - duplicates (case-insensitive) are skipped,
 # - the order of lines does not matter.
+# - check answers against sources; avoid facts that keep changing.
 
-How many eggs does a laying hen in commercial egg production lay on average per year? | 300 | eggs
-In what year was the first electric toaster invented? | 1893
-How many islands does Norway have, according to data from the Norwegian Mapping Authority? | 239057 | islands
-In what year was the first SMS text message sent? | 1992
-In what year was the world's first ATM installed? | 1967
-In what year was the world's first public aquarium opened? | 1853
-In what year was the first prototype of the computer mouse built? | 1964
-In what year was Sputnik 1, the world's first artificial satellite, launched? | 1957
-How many minutes did the Anglo-Zanzibar War, considered the shortest war in history, last? | 38 | minutes
-In what year did the world's first passenger steam railway begin operating? | 1825
-In what year did Louis-Sébastien Lenormand perform the first recorded public parachute jump? | 1783
-In what year was the first roller coaster built on Coney Island in New York? | 1884
-How many litres of urine does an average adult produce over a period of 30 days? | 45 | litres
-How many centimetres tall was the tallest cut Christmas tree in the world? | 6460 | centimetres
-How old was the oldest man to climb Mount Everest? | 80 | years
-How many hair follicles does the average human have across their entire body? | 5000000 | follicles
-What was the diameter of the world's largest circular pizza? | 40 | metres
-How many countries are there in Africa according to the United Nations classification? | 54 | countries
-How many novels and novellas had Stephen King published by November 2026? | 65 | books
-How many entries did the Oxford English Dictionary contain as of January 2026? | 520779 | entries
-How long did the longest screening in the history of the Cannes Film Festival last (the 2007 documentary *The War*)? | 870 | minutes
-In how many films had Brad Pitt appeared by November 2026, according to his Wikipedia filmography? | 61 | films
+# Inventions and firsts
+
+In what year was the first stand-alone electric toaster built? | 1893 | | It was the Eclipse, made by the English company Crompton & Co. For years the internet repeated a made-up story that a Scot named Alan MacMasters invented the toaster. Students invented it in 2012 by adding their friend to Wikipedia.
+In what year was the first SMS text message sent? | 1992 | | On 3 December 1992 engineer Neil Papworth sent "Merry Christmas" from a computer to a phone.
+In what year was the world's first ATM installed? | 1967 | | It stood outside a Barclays branch in Enfield, near London. The first cash was withdrawn by actor Reg Varney.
+In what year was the world's first public aquarium opened? | 1853 | | It was the Fish House at London Zoo in Regent's Park.
+In what year was the first prototype of the computer mouse built? | 1964 | | It was a wooden box with two wheels, built to Douglas Engelbart's design.
+In what year was Sputnik 1, the first artificial satellite, launched? | 1957 | | It launched on 4 October 1957. It sent out its famous "beep-beep" and circled the Earth for about three months.
+In what year did the world's first passenger steam railway open? | 1825 | | It was the Stockton and Darlington Railway in England, and the train was pulled by George Stephenson's Locomotion No. 1.
+In what year did Louis-Sébastien Lenormand make the first recorded public parachute jump? | 1783 | | He jumped from the tower of the Montpellier observatory. He also came up with the word "parachute".
+In what year was the first roller coaster built on Coney Island in New York? | 1884 | | The Switchback Railway moved at about 10 km/h, and a ride cost 5 cents.
+How many minutes did the Anglo-Zanzibar War, considered the shortest war in history, last? | 38 | minutes | On 27 August 1896 British ships shelled the sultan's palace. Sources give between 38 and 45 minutes.
+How many years did the Hundred Years' War between England and France last? | 116 | years | Despite the name, it lasted from 1337 to 1453, with long breaks for truces.
+How many days did the shortest papacy in history last? | 13 | days | Pope Urban VII was elected on 15 September 1590 and died of malaria on 27 September, before he was even crowned.
+How many monarchs has Great Britain had since 1707, including Charles III? | 13 | monarchs | 10 kings and 3 queens: Anne, Victoria and Elizabeth II, who reigned the longest, more than 70 years.
+How many Olympic Games, Summer and Winter together, had been held by the end of 2026? | 55 | Games | 30 Summer Games (the latest in Paris in 2024) and 25 Winter Games (the latest in Milan and Cortina d'Ampezzo in 2026). Five Games were cancelled because of the world wars.
+How many sonnets did William Shakespeare write? | 154 | sonnets | He also wrote about 38 plays. The exact number depends on which plays written with other authors we count as his.
+
+# Geography
+
+How many islands does Norway have according to the Norwegian Mapping Authority? | 239057 | islands | Counting rocky islets as well, it is over 320,000. Norway's coastline, islands included, is more than 100,000 km long.
+How many islands make up the Hawaiian archipelago according to the State of Hawaii? | 137 | islands | Most of them are small islets and rocks. There are eight main islands, and people live on seven of them.
+How many countries are there in Africa according to the UN? | 54 | countries | That is more than on any other continent. The largest country in Africa is Algeria.
+How many independent countries are there in South America? | 12 | countries | The largest is Brazil, which covers almost half of the continent. The smallest is Suriname.
+How many independent countries are there in North America, including Central America and the Caribbean? | 23 | countries | Besides Canada, the USA and Mexico, there are seven countries in Central America and thirteen island countries in the Caribbean.
+How many independent countries are there in Australia and Oceania? | 14 | countries | The smallest is Nauru, an island of about 21 km². You can walk around it in a few hours.
+How many meters high is Mount Everest according to the 2020 measurement? | 8849 | m | China and Nepal jointly announced 8,848.86 m. Before that the two countries gave different results, because Nepal measured to the top of the snow and China to the rock.
+How many kilometers long is the longest river in Europe? | 3531 | km | It is the Volga, which flows through Russia into the Caspian Sea. For comparison, the Thames is only about 350 km long.
+How many kilometers long is the longest river in Africa? | 6650 | km | It is the Nile. There is a long-running dispute over whether the Nile or the Amazon is the world's longest river, because the result depends on where you place the source.
+How many kilometers long is the longest river in South America? | 6400 | km | It is the Amazon. Some measurements give it up to about 7,000 km, which would beat the Nile. It certainly carries more water than any other river in the world.
+How many kilometers long is the longest river in Asia? | 6300 | km | It is the Yangtze in China. The Three Gorges Dam, the largest hydroelectric power station in the world, stands on it.
+How many kilometers long is the longest river in North America? | 3767 | km | It is the Missouri. The Mississippi is only about a kilometer shorter, and together they form a river system about 6,275 km long.
+How many kilometers long is the longest river in Australia? | 2508 | km | It is the Murray. Together with its tributary, the Darling, it forms a system more than 3,600 km long.
+
+# Guinness World Records
+
+How many eggs did the record-holding hen lay in one year? | 371 | eggs | A White Leghorn laid them in 364 days during a 1979 study at the University of Missouri. An ordinary laying hen lays about 300 eggs a year, almost one a day.
+How many days did the longest sneezing fit in history last? | 976 | days | Donna Griffiths from the UK started sneezing on 13 January 1981. Her first sneeze-free day came only on 16 September 1983.
+How many years did the longest attack of hiccups in history last? | 68 | years | Charles Osborne from the USA hiccuped from 1922 to 1990. It started while he was trying to weigh a hog. He is estimated to have hiccuped more than 430 million times.
+How many centimeters tall was the tallest person in history? | 272 | cm | Robert Wadlow from the USA died in 1940 at the age of 22. The tallest living person, Sultan Kösen from Turkey, is 251 cm tall.
+How many millimeters tall was the shortest adult man ever measured? | 546 | mm | Chandra Bahadur Dangi from Nepal was 54.6 cm tall. He was measured in 2012, at the age of 72.
+How many years did the oldest person with a verified age live? | 122 | years | Jeanne Calment from France lived from 1875 to 1997, which is 122 years and 164 days.
+How many years did the oldest cat in history live? | 38 | years | Creme Puff from Texas lived from 1967 to 2005, which is 38 years and 3 days.
+How many kilograms did the heaviest person in medical history weigh? | 635 | kg | That is what doctors estimated for Jon Brower Minnoch from the USA when he was admitted to hospital in 1978.
+How many centimeters long were Lee Redmond's fingernails on both hands combined when measured in 2008? | 865 | cm | She grew them for almost 30 years. The longest, on her thumb, was about 90 cm. All of them broke in a car accident in 2009.
+How many square meters was the Ottavia pizza baked in Rome in 2012? | 1261 | m² | It was gluten-free and was named after the Roman emperor Octavian Augustus.
+How many centimeters tall was the tallest cut Christmas tree in the world? | 6460 | cm | It was a Douglas fir put up in 1950 at the Northgate shopping center in Seattle. It took 3,600 light bulbs to light it.
+How old was the oldest man to climb Mount Everest? | 80 | years | Yuichiro Miura from Japan reached the summit on 23 May 2013, aged 80 years and 223 days. He had already been there at 70 and 75.
+How many seconds did Joseph Kittinger's record-breaking freefall in 1960 last? | 276 | seconds | That is 4 minutes and 36 seconds. Felix Baumgartner jumped from higher up in 2012, from 39 km, but his freefall was shorter: 4 minutes and 20 seconds.
+What is the highest speed ever reached by a train? | 603 | km/h | A Japanese maglev train set this record in 2015. The fastest train on wheels, the French TGV, reached 574.8 km/h in 2007. In everyday service the fastest passenger trains run in China at up to 350 km/h.
+
+# Mountains
+
+How many meters high is K2, the second highest mountain in the world? | 8611 | m | It stands in the Karakoram on the border of Pakistan and China. It was first climbed in winter only in January 2021, by a Nepali team, the last of the 8,000-meter peaks to fall in winter.
+How many mountains in the world are higher than 8,000 meters? | 14 | mountains | All of them are in the Himalayas and the Karakoram. Reinhold Messner was the first to climb them all, in 1986, and the Pole Jerzy Kukuczka was second a year later.
+How many peaks make up the Crown of Polish Mountains? | 28 | peaks | They are the highest peaks of Poland's 28 mountain ranges. The highest of them is Rysy.
+How many meters high is the Polish summit of Rysy, Poland's highest point? | 2499 | m | It is the highest point in Poland. The main summit of Rysy is on the Slovak side and is 2,501 m high.
+How many meters high is Elbrus, the highest mountain in Europe? | 5642 | m | It is an extinct volcano in the Caucasus in Russia. If you don't count the Caucasus as part of Europe, the highest is Mont Blanc, at about 4,800 m.
+How many meters high is Aconcagua, the highest mountain in South America? | 6961 | m | It stands in the Andes in Argentina. It is the highest mountain in the world outside Asia.
+How many meters high is Kilimanjaro, the highest mountain in Africa? | 5895 | m | It is a volcano in Tanzania. The glaciers on its summit are melting, and scientists say they could disappear within a few decades.
+How many meters high is Denali, the highest mountain in North America? | 6190 | m | It is in Alaska. In 2025 the US government restored its official name of Mount McKinley, but in Alaska people still call it Denali.
+How many meters high is Angel Falls, the highest waterfall in the world? | 979 | m | It is in Venezuela. It is named after the American pilot Jimmie Angel, who landed his plane on the plateau above the falls in 1937.
+
+# Seas, lakes and coastlines
+
+How many meters deep is the Challenger Deep in the Mariana Trench, the deepest point of the oceans? | 10935 | m | Measurements differ by up to a few dozen meters. If you put Mount Everest there, there would still be more than 2 km of water above its summit.
+How many meters deep is the deepest point of the Baltic Sea? | 459 | m | It is the Landsort Deep off the coast of Sweden. On average, though, the Baltic is only about 50 meters deep.
+How many meters deep is Lake Baikal, the deepest lake in the world? | 1642 | m | Baikal is more than 25 million years old and holds about 20% of the fresh water found in the world's lakes and rivers.
+How many countries have a coastline on the Baltic Sea? | 9 | countries | Poland, Germany, Denmark, Sweden, Finland, Russia, Estonia, Latvia and Lithuania.
+How many lakes does Finland have according to the country's official website? | 187888 | lakes | Most of them are small ponds. There are about 57,000 lakes larger than a hectare.
+How many kilometers long is Canada's coastline, islands included? | 243042 | km | It is the longest coastline in the world. Other sources give about 202,000 km, because the result depends on how detailed the map you measure on is.
+
+# Climate
+
+How many degrees below zero Celsius was the lowest temperature ever measured on Earth? | 89 | degrees below zero | Exactly −89.2 °C at the Russian Vostok station in Antarctica, on 21 July 1983. Satellites have detected about −98 °C nearby.
+What was the highest air temperature ever measured on Earth, in degrees Celsius (rounded)? | 57 | °C | Exactly 56.7 °C in Death Valley, California, on 10 July 1913. Some climatologists doubt this reading.
+In what year was Poland's heat record set that lasted until June 2026? | 1921 | | It was 40.2 °C in Prószków near Opole. On 28 June 2026 Słubice broke the record with 40.5 °C.
+
+# Countries and the world
+
+How many countries are there in the world (as of December 2026)? | 195 | countries | That is the 193 UN members plus Vatican City and Palestine, which have observer status.
+How many time zones does Russia have? | 11 | time zones | France has the most time zones, though: 12, thanks to its overseas territories all around the world.
+How many countries does Poland border? | 7 | countries | Poland's longest border is with the Czech Republic: 796 km.
+How many countries are in the European Union (as of December 2026)? | 27 | countries | The United Kingdom left the EU in 2020, the first and so far only country to do so.
+How many kilometers long is the Great Wall of China, counting all its sections? | 21196 | km | That is the result of an official survey announced in 2012. A large part of the wall no longer exists.
+
+# Buildings
+
+How many meters tall is the tallest building in the world (as of December 2026)? | 828 | m | It is the Burj Khalifa in Dubai. The Jeddah Tower now being built in Saudi Arabia is meant to pass 1,000 m around 2028.
+How many meters tall is the Eiffel Tower? | 330 | m | When it opened in 1889 it was 312 m tall; it grew thanks to antennas. In summer it is a dozen or so centimeters taller, because the metal expands in the heat.
+How many meters tall is the Palace of Culture and Science in Warsaw, spire included? | 237 | m | It was the tallest building in Poland until 2022, when it was overtaken by the Varso Tower, which is 310 m tall.
+How many meters tall is the Statue of Liberty, pedestal included? | 93 | m | The statue alone is 46 m tall. It was a gift from France and was unveiled in New York in 1886.
+
+# History and sport
+
+How many meters long is a marathon? | 42195 | m | This distance was fixed at the 1908 London Olympics, so that the finish line would be in front of the royal box.
+How many years did Louis XIV reign as King of France? | 72 | years | He became king at the age of 4, in 1643. It is the longest reign in European history.
+For how many years was Poland partitioned? | 123 | years | From the third partition in 1795 until Poland regained independence in 1918.
+How many lifeboats did the Titanic carry? | 20 | lifeboats | They could hold about 1,178 people, but there were more than 2,200 people on board.
+
+# Space, science and games
+
+How many Earth days does one day on Venus last? | 243 | days | That is longer than a year on Venus, which lasts 225 days. Venus spins the opposite way to Earth, so the Sun rises in the west there.
+How many people have walked on the Moon? | 12 | people | All of them between 1969 and 1972, on the Apollo missions. The last to leave the Moon was Eugene Cernan.
+What is the average distance from the Earth to the Moon in kilometers? | 384400 | km | The Moon is moving away from the Earth by about 3.8 cm a year.
+How many kilometers does light travel in one second? | 299792 | km/s | Light from the Sun takes about 8 minutes and 20 seconds to reach the Earth.
+How many bones does an adult human have? | 206 | bones | A newborn has as many as about 300, but some of them fuse together over time.
+How many keys does a standard piano have? | 88 | keys | 52 white and 36 black.
+In how many ways can White make the first move in chess? | 20 | moves | 16 pawn moves and 4 knight moves. After one move by each side, there can already be 400 different positions on the board.
+How many squares of all sizes are there on a chessboard? | 204 | squares | 64 single squares, 49 squares of 2×2, 36 squares of 3×3 and so on, up to one 8×8 square.

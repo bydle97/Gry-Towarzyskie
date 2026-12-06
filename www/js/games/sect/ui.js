@@ -9,6 +9,8 @@
  */
 import { clear, el } from '../../core/dom.js';
 import { formatNumber, t, tPlural } from '../../core/i18n.js';
+// Krótka wibracja: opcjonalna, nigdy nie przerywa gry (Haptics w APK, navigator.vibrate w przeglądarce).
+import { vibrate } from '../../core/native.js';
 import { MIN_PLAYERS, ROLES, getRoleRevealName } from './config.js';
 import { GUIDE_SECTIONS } from './gm-guide.js';
 
@@ -23,6 +25,7 @@ const STYLES = `
   padding: var(--space-4) var(--space-3);
   border-radius: var(--radius-lg);
   background-image: radial-gradient(80% 100% at 50% 0%, rgba(255, 179, 71, 0.14), transparent 70%);
+  background-image: radial-gradient(80% 100% at 50% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 70%);
   text-align: center;
 }
 
@@ -221,6 +224,7 @@ const STYLES = `
 
 .sec-done {
   border-color: rgba(255, 179, 71, 0.5);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
 }
 
 .sec-done__text {
@@ -268,6 +272,7 @@ const STYLES = `
 
 .sec-hold--active {
   border-color: rgba(255, 179, 71, 0.6);
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
   background-color: var(--color-surface-strong);
   color: var(--color-accent);
 }
@@ -346,7 +351,7 @@ const STYLES = `
   place-items: center;
   padding: var(--space-4);
   padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
-  background-color: rgba(4, 6, 14, 0.82);
+  background-color: rgba(2, 10, 8, 0.82);
   backdrop-filter: blur(4px);
 }
 
@@ -420,7 +425,9 @@ const STYLES = `
 
 .sec-block--say {
   border-color: rgba(255, 179, 71, 0.45);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
   background-image: radial-gradient(80% 100% at 50% 0%, rgba(255, 179, 71, 0.12), transparent 70%);
+  background-image: radial-gradient(80% 100% at 50% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%);
 }
 
 .sec-block__label {
@@ -605,7 +612,7 @@ const STYLES = `
   overflow-y: auto;
   padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-4)
     calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
-  background-color: rgba(4, 6, 14, 0.97);
+  background-color: rgba(2, 10, 8, 0.97);
   backdrop-filter: blur(6px);
 }
 
@@ -1681,17 +1688,6 @@ const TIMER_END_VIBRATION_MS = 300;
  */
 export function createCountdownState(seconds) {
   return { remainingMs: seconds * 1000, endAt: 0, running: false, alerted: false };
-}
-
-/** Krótka wibracja — opcjonalna, nigdy nie może przerwać gry. */
-function vibrate(durationMs) {
-  try {
-    if (typeof navigator.vibrate === 'function') {
-      navigator.vibrate(durationMs);
-    }
-  } catch (error) {
-    // brak wsparcia lub zgody — gramy dalej
-  }
 }
 
 /**

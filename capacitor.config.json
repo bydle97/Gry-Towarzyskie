@@ -1,0 +1,16 @@
+{
+  "appId": "pl.grytowarzyskie.app",
+  "appName": "Gry Towarzyskie",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#091b18"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
+  }
+}

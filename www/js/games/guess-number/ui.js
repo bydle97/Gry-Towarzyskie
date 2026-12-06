@@ -31,6 +31,28 @@ const STYLES = `
   color: var(--color-text-muted);
 }
 
+/* Ciekawostka po odpowiedzi: krótki tekst do przeczytania na głos. */
+.gn-fact {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.gn-fact-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.gn-fact-text {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
 /* Pasek drobnych akcji nad panelem: „Inne pytanie” i „Wyniki”. */
 .gn-toolbar {
   display: flex;
@@ -263,7 +285,7 @@ const STYLES = `
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background-color: rgba(4, 6, 14, 0.78);
+  background-color: rgba(2, 10, 8, 0.78);
   backdrop-filter: blur(4px);
 }
 
@@ -357,7 +379,7 @@ function createGuessesList({ playerNames, guesses }) {
  * Ekran tury: pytanie, dotychczasowe typy, pole liczby albo przycisk "Pokaż odpowiedź".
  * @param {{
  *   playerNames: Map<string, string>,
- *   question: {text: string, answer: number, unit: string},
+ *   question: {text: string, answer: number, unit: string, fact: string},
  *   questionNumber: number,
  *   totalQuestions: number,
  *   guesses: Array<{playerId: string, value: number}>,
@@ -529,7 +551,7 @@ export function renderTurnScreen({
  * Przy każdej osobie pokazujemy miejsce, punkty rundy i sumę partii.
  * @param {{
  *   playerNames: Map<string, string>,
- *   question: {text: string, answer: number, unit: string},
+ *   question: {text: string, answer: number, unit: string, fact: string},
  *   questionNumber: number,
  *   totalQuestions: number,
  *   ranking: Array<{playerId: string, value: number, distance: number}>,
@@ -569,6 +591,12 @@ export function renderAnswerScreen({
       el('p', { class: 'gn-answer-label', text: t('games.guess-number.answerLabel') }),
       el('p', { class: 'gn-answer-value', text: answerText }),
       el('p', { class: 'gn-hint', text: question.text }),
+      question.fact
+        ? el('div', { class: 'gn-fact' }, [
+            el('p', { class: 'gn-fact-label', text: t('games.guess-number.factLabel') }),
+            el('p', { class: 'gn-fact-text', text: question.fact }),
+          ])
+        : null,
     ]),
 
     el('div', { class: 'panel' }, [
