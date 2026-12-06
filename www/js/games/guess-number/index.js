@@ -69,8 +69,8 @@ const getQuestionKey = (question) => question.text;
  *   api: import('../../core/game-contract.js').GameApi,
  *   players: Array<{id: string, name: string}>,
  *   playerNames: Map<string, string>,
- *   questions: Array<{text: string, answer: number, unit: string}>,
- *   question: {text: string, answer: number, unit: string} | null,
+ *   questions: Array<{text: string, answer: number, unit: string, fact: string}>,
+ *   question: {text: string, answer: number, unit: string, fact: string} | null,
  *   usedQuestionKeys: Set<string>,
  *   totalQuestions: number,
  *   questionIndex: number,
@@ -179,7 +179,7 @@ function currentQuestion() {
 
 /**
  * Losuje kolejne pytanie z puli sesji, z pominięciem pytań użytych w tej partii.
- * @returns {{text: string, answer: number, unit: string} | null}
+ * @returns {{text: string, answer: number, unit: string, fact: string} | null}
  */
 function drawQuestion() {
   const question = drawNext(

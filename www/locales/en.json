@@ -112,6 +112,7 @@
   "games.guess-number.errors.empty": "Enter a number.",
   "games.guess-number.errors.integer": "Enter a whole number.",
   "games.guess-number.answerLabel": "Correct answer",
+  "games.guess-number.factLabel": "Did you know?",
   "games.guess-number.rankingTitle": "Ranking — closest first",
   "games.guess-number.exactBadge": "🎯 Spot on! +{bonus} bonus",
   "games.guess-number.distance": "{distance} away",

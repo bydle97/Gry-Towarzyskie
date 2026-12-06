@@ -112,6 +112,7 @@
   "games.guess-number.errors.empty": "Podaj liczbę.",
   "games.guess-number.errors.integer": "Podaj liczbę całkowitą.",
   "games.guess-number.answerLabel": "Prawidłowa odpowiedź",
+  "games.guess-number.factLabel": "Ciekawostka",
   "games.guess-number.rankingTitle": "Ranking — od najbliższego",
   "games.guess-number.exactBadge": "🎯 Dokładnie! +{bonus} bonus",
   "games.guess-number.distance": "różnica {distance}",

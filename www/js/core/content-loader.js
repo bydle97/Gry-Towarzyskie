@@ -8,7 +8,8 @@
  * Jeśli pliku w bieżącym języku brakuje, loader używa wersji polskiej
  * i raz ostrzega w konsoli.
  *
- * Format pytań: „Pytanie | odpowiedź | jednostka” (jednostka opcjonalna).
+ * Format pytań: „Pytanie | odpowiedź | jednostka | ciekawostka”
+ * (jednostka i ciekawostka opcjonalne).
  * Odpowiedź to liczba całkowita; spacje i podkreślenia w niej są pomijane.
  * Format haseł i kategorii: jedna pozycja w linii.
  * Puste linie i linie zaczynające się od # są ignorowane, podobnie duplikaty
@@ -176,12 +177,13 @@ export async function loadLines(kind) {
 }
 
 /**
- * Wczytuje pytania w formacie „Pytanie | odpowiedź | jednostka”.
+ * Wczytuje pytania w formacie „Pytanie | odpowiedź | jednostka | ciekawostka”.
  * Błędne linie są pomijane z ostrzeżeniem w konsoli, żeby jedna pomyłka
  * nie psuła całej gry. Pytania muszą mieć unikalny tekst (bez względu na
  * wielkość liter) i nie mogą zawierać znaku |.
  * @param {'questions'} kind
- * @returns {Promise<Array<{text: string, answer: number, unit: string}>>}
+ * Ciekawostka to krótki tekst czytany po odpowiedzi (np. o którą rzekę chodziło).
+ * @returns {Promise<Array<{text: string, answer: number, unit: string, fact: string}>>}
  */
 export async function loadQuestions(kind) {
   const { text, url } = await loadContentText(kind);
@@ -195,12 +197,12 @@ export async function loadQuestions(kind) {
       warnLine(url, line.lineNumber, 'brak znaku | rozdzielającego pytanie i odpowiedź');
       continue;
     }
-    if (parts.length > 3) {
+    if (parts.length > 4) {
       warnLine(url, line.lineNumber, 'za dużo znaków | (pytanie nie może zawierać znaku |)');
       continue;
     }
 
-    const [questionText, rawAnswerText, unit = ''] = parts;
+    const [questionText, rawAnswerText, unit = '', fact = ''] = parts;
     // Separatory tysięcy w postaci spacji, twardych spacji i podkreśleń są dozwolone
     // („5 000 000”, „5_000_000”). Przecinków i kropek NIE usuwamy: „64,6” po polsku
     // i „239,057” po angielsku znaczą co innego, więc takie linie nadal są odrzucane.
@@ -229,7 +231,7 @@ export async function loadQuestions(kind) {
     }
 
     seen.add(key);
-    questions.push({ text: questionText, answer, unit });
+    questions.push({ text: questionText, answer, unit, fact });
   }
 
   return questions;
