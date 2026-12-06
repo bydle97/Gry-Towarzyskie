@@ -11,7 +11,7 @@
 /** @type {AudioContext | null} */
 let context = null;
 
-/** Bufor białego szumu (wspólny dla lontu i wybuchu), tworzony raz. */
+/** Bufor białego szumu (do huku wybuchu), tworzony raz. */
 let noiseBuffer = null;
 
 /** Funkcje zatrzymujące dźwięki, które jeszcze grają (dla stopAllSounds). */
@@ -103,13 +103,48 @@ function stopSource(source, when) {
   }
 }
 
+/** Co ile ms pętla planuje kolejne piski (z wyprzedzeniem, żeby rytm był równy). */
+const BEEP_TICK_MS = 25;
+
+/** Jak daleko do przodu planujemy piski w zegarze Web Audio (ms). */
+const BEEP_LOOKAHEAD_MS = 120;
+
+/** Pisk spóźniony bardziej niż o tyle (np. po wznowieniu kontekstu) jest pomijany. */
+const BEEP_LATE_MS = 60;
+
 /**
- * Syk palącego się lontu: zapętlony szum przez filtr pasmowy, lekko „falujący”,
- * plus losowe krótkie trzaski iskier. Głośność jest stała przez całą rundę,
- * żeby dźwięk nie zdradzał, kiedy nastąpi wybuch.
+ * Jeden krótki, wysoki pisk w chwili `when` (sekundy zegara kontekstu).
+ * Fala prostokątna przez filtr dolnoprzepustowy: wyraźna, ale nie świdrująca.
+ */
+function playBeep(ctx, destination, when) {
+  const tone = ctx.createOscillator();
+  tone.type = 'square';
+  tone.frequency.value = 1600;
+
+  const soften = ctx.createBiquadFilter();
+  soften.type = 'lowpass';
+  soften.frequency.value = 4500;
+
+  const envelope = ctx.createGain();
+  envelope.gain.setValueAtTime(0.0001, when);
+  envelope.gain.exponentialRampToValueAtTime(0.22, when + 0.004);
+  envelope.gain.setValueAtTime(0.22, when + 0.045);
+  envelope.gain.exponentialRampToValueAtTime(0.001, when + 0.075);
+
+  tone.connect(soften).connect(envelope).connect(destination);
+  tone.start(when);
+  stopSource(tone, when + 0.09);
+}
+
+/**
+ * Pikanie bomby. Tempo podaje funkcja `intervalAt(elapsedMs)` — odstęp do
+ * następnego pisku dla chwili od startu (gra liczy go w engine.js). Pierwszy pisk
+ * zaraz po starcie. Gdy system wstrzyma dźwięk (kontekst nie jest „running”),
+ * piski są pomijane, a po wznowieniu rytm wraca tam, gdzie powinien być.
+ * @param {(elapsedMs: number) => number} intervalAt
  * @returns {() => void} funkcja zatrzymująca (można wołać wiele razy)
  */
-export function startFuse() {
+export function startBeeping(intervalAt) {
   const ctx = getContext();
 
   if (!ctx) {
@@ -117,68 +152,38 @@ export function startFuse() {
   }
 
   try {
-    const now = ctx.currentTime;
-
     const master = ctx.createGain();
-    master.gain.setValueAtTime(0, now);
-    master.gain.linearRampToValueAtTime(1, now + 0.15);
+    master.gain.value = 1;
     master.connect(ctx.destination);
 
-    // Syk: szum przez filtr pasmowy w okolicach 4 kHz.
-    const hiss = createNoiseSource(ctx, true);
-    const hissFilter = ctx.createBiquadFilter();
-    hissFilter.type = 'bandpass';
-    hissFilter.frequency.value = 4200;
-    hissFilter.Q.value = 0.7;
-    const hissGain = ctx.createGain();
-    hissGain.gain.value = 0.16;
-    hiss.connect(hissFilter).connect(hissGain).connect(master);
-
-    // Falowanie syku (lont pali się nierówno): wolny oscylator moduluje głośność.
-    const wobble = ctx.createOscillator();
-    wobble.frequency.value = 6.5;
-    const wobbleDepth = ctx.createGain();
-    wobbleDepth.gain.value = 0.05;
-    wobble.connect(wobbleDepth).connect(hissGain.gain);
-
-    hiss.start(now);
-    wobble.start(now);
-
-    // Trzaski iskier: krótkie impulsy szumu w losowych odstępach.
-    const crackleFilter = ctx.createBiquadFilter();
-    crackleFilter.type = 'highpass';
-    crackleFilter.frequency.value = 2500;
-    crackleFilter.connect(master);
-
-    let crackleTimer = 0;
+    const startedAt = performance.now();
+    let nextBeepAt = 0; // ms od startu, kiedy ma zabrzmieć kolejny pisk
+    let timer = 0;
     let stopped = false;
 
-    const scheduleCrackle = () => {
+    const tick = () => {
       if (stopped) {
         return;
       }
 
-      // W zamrożonym kontekście nie tworzymy węzłów (i tak by nie zagrały),
-      // ale pętla trwa dalej, żeby trzaski wróciły po wznowieniu.
-      if (ctx.state === 'running') {
-        try {
-          const t = ctx.currentTime;
-          const duration = 0.012 + Math.random() * 0.025;
-          const burst = createNoiseSource(ctx, false);
-          const burstGain = ctx.createGain();
-          burstGain.gain.setValueAtTime(0.15 + Math.random() * 0.35, t);
-          burstGain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-          burst.connect(burstGain).connect(crackleFilter);
-          burst.start(t, Math.random() * (NOISE_SECONDS - 0.1));
-          stopSource(burst, t + duration + 0.01);
-        } catch {
-          // pojedynczy trzask się nie udał — kolejne próbujemy dalej
+      const elapsed = performance.now() - startedAt;
+      const running = ctx.state === 'running';
+
+      while (nextBeepAt <= elapsed + BEEP_LOOKAHEAD_MS) {
+        if (running && nextBeepAt >= elapsed - BEEP_LATE_MS) {
+          try {
+            const when = ctx.currentTime + Math.max(0, nextBeepAt - elapsed) / 1000;
+            playBeep(ctx, master, when);
+          } catch {
+            // pojedynczy pisk się nie udał — kolejne próbujemy dalej
+          }
         }
+        nextBeepAt += Math.max(50, intervalAt(nextBeepAt));
       }
 
-      crackleTimer = window.setTimeout(scheduleCrackle, 35 + Math.random() * 140);
+      timer = window.setTimeout(tick, BEEP_TICK_MS);
     };
-    scheduleCrackle();
+    tick();
 
     const stop = () => {
       if (stopped) {
@@ -186,21 +191,20 @@ export function startFuse() {
       }
       stopped = true;
       activeStoppers.delete(stop);
-      window.clearTimeout(crackleTimer);
+      window.clearTimeout(timer);
 
+      // Szybkie wyciszenie (piski zaplanowane z wyprzedzeniem już nie zabrzmią).
       const t = ctx.currentTime;
       master.gain.cancelScheduledValues(t);
       master.gain.setValueAtTime(master.gain.value, t);
-      master.gain.linearRampToValueAtTime(0, t + 0.05);
-      stopSource(hiss, t + 0.06);
-      stopSource(wobble, t + 0.06);
-      window.setTimeout(() => master.disconnect(), 120);
+      master.gain.linearRampToValueAtTime(0, t + 0.02);
+      window.setTimeout(() => master.disconnect(), 60);
     };
 
     activeStoppers.add(stop);
     return stop;
   } catch (error) {
-    console.warn('[sound] Nie udało się uruchomić lontu:', error);
+    console.warn('[sound] Nie udało się uruchomić pikania:', error);
     return () => {};
   }
 }

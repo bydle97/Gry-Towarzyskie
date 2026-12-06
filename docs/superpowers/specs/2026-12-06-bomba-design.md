@@ -39,3 +39,7 @@ Wampir na razie nie pasuje stylistycznie, więc znika z menu, ale jego kod zosta
 
 ## Zostawione budującemu
 Dokładne brzmienie tekstów instrukcji, wygląd animacji lontu, parametry syntezy dźwięku (do odsłuchania w przeglądarce).
+
+## Zmiana po odsłuchu (2026-12-06)
+
+Syk lontu zastąpiony pikaniem (`startBeeping` w `core/sound.js`). Tempo zależy od czasu od startu rundy (`beepIntervalAt` w `engine.js`): pierwsze 10 s wolno (co 1 s), potem co 5 s szybciej (650, 420, 280 ms), a od 25 s (FUSE_MIN_MS) do wybuchu stałe najszybsze tempo (170 ms), żeby pikanie nie zdradzało, kiedy bomba wybuchnie. Huk wybuchu bez zmian.

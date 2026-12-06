@@ -23,6 +23,31 @@ export function pickFuseDuration(random = Math.random) {
 }
 
 /**
+ * Tempo pikania bomby: odstęp między piskami (ms) zależnie od czasu od startu rundy.
+ * Pierwsze 10 s wolno, potem co 5 s szybciej, a od 25 s (FUSE_MIN_MS) do wybuchu
+ * tempo jest stałe — po nim nie da się poznać, kiedy bomba wybuchnie.
+ */
+export const BEEP_STAGES = Object.freeze([
+  Object.freeze({ untilMs: 10000, intervalMs: 1000 }),
+  Object.freeze({ untilMs: 15000, intervalMs: 650 }),
+  Object.freeze({ untilMs: 20000, intervalMs: 420 }),
+  Object.freeze({ untilMs: 25000, intervalMs: 280 }),
+]);
+
+/** Najszybsze tempo — od końca ostatniego etapu aż do wybuchu (ms). */
+export const BEEP_FINAL_INTERVAL_MS = 170;
+
+/**
+ * Odstęp do następnego pisku dla chwili `elapsedMs` od startu rundy.
+ * @param {number} elapsedMs
+ * @returns {number}
+ */
+export function beepIntervalAt(elapsedMs) {
+  const stage = BEEP_STAGES.find((item) => elapsedMs < item.untilMs);
+  return stage ? stage.intervalMs : BEEP_FINAL_INTERVAL_MS;
+}
+
+/**
  * Nowy obieg kategorii w partii: gdy użyto już wszystkich, zwraca nowy, pusty zbiór
  * (kategorie mogą wracać, a „Inna kategoria” znów działa). W przeciwnym razie zwraca
  * ten sam zbiór bez zmian.

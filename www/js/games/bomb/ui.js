@@ -1,9 +1,9 @@
 /**
- * Ekrany gry „Bomba”: kategoria przed rundą, palący się lont, wybuch i okno wyjścia.
+ * Ekrany gry „Bomba”: kategoria przed rundą, pikająca bomba, wybuch i okno wyjścia.
  * Bez innerHTML — wszystko przez el() i textContent. Style wstrzykiwane na czas gry.
  *
  * Ważne: ekran rundy NIE pokazuje żadnego licznika ani paska postępu —
- * animacja lontu jest zapętlona i nie zdradza, kiedy nastąpi wybuch.
+ * animacja bomby jest zapętlona i nie zdradza, kiedy nastąpi wybuch.
  */
 import { el } from '../../core/dom.js';
 import { t } from '../../core/i18n.js';

@@ -11,9 +11,11 @@
  *     [FUSE_MIN_MS, FUSE_MAX_MS], średnia blisko środka i duża różnorodność wyników
  *     (gracze nie mogą przewidzieć, kiedy wybuchnie).
  *  3. refreshUsedKeys: po użyciu wszystkich kategorii partia zaczyna nowy obieg.
+ *     beepIntervalAt: 10 s wolno, potem co 5 s szybciej, od 25 s stałe tempo
+ *     (do wybuchu nic się już nie zmienia, więc tempo nie zdradza końca).
  *  4. core/sound.js na atrapie Web Audio: unlockAudio() wznawia kontekst także
- *     w stanie „interrupted” (WebKit), a lont nie tworzy trzasków w zamrożonym
- *     kontekście, ale wznawia je po odmrożeniu.
+ *     w stanie „interrupted” (WebKit) i ustawia audioSession; startBeeping() pika
+ *     w zadanym tempie, milknie w zamrożonym kontekście i wraca po odmrożeniu.
  *
  * Kod wyjścia: 0 = wszystko w porządku, 1 = znaleziono błąd.
  */
@@ -66,6 +68,28 @@ if (typeof refresh !== 'function') {
   check('brak kategorii → ten sam zbiór', refresh(empty, 0) === empty);
 }
 
+// 3b. Tempo pikania: 10 s wolno, potem co 5 s szybciej, od 25 s stałe najszybsze
+const beepIntervalAt = engine.beepIntervalAt;
+
+if (typeof beepIntervalAt !== 'function') {
+  check('beepIntervalAt istnieje', false, 'brak eksportu w engine.js');
+} else {
+  const at = (s) => beepIntervalAt(s * 1000);
+  check('0–10 s: to samo tempo', at(0) === at(9.999), `${at(0)} / ${at(9.999)}`);
+  check('10 s: szybciej niż na początku', at(10) < at(9.999), `${at(9.999)} → ${at(10)}`);
+  check('10–15 s: to samo tempo', at(10) === at(14.999));
+  check('15 s: znów szybciej', at(15) < at(14.999), `${at(14.999)} → ${at(15)}`);
+  check('20 s: znów szybciej', at(20) < at(19.999), `${at(19.999)} → ${at(20)}`);
+  check('25 s: najszybsze tempo', at(25) < at(24.999), `${at(24.999)} → ${at(25)}`);
+  check(
+    'od 25 s do 35 s tempo stałe (nie zdradza wybuchu)',
+    [25, 27.5, 30, 33, 35, 40].every((s) => at(s) === at(25)),
+    `${[25, 30, 35].map(at).join(' / ')}`,
+  );
+  check('najszybsze tempo zaczyna się najpóźniej przy FUSE_MIN_MS', at(FUSE_MIN_MS / 1000) === at(FUSE_MAX_MS / 1000));
+  check('tempa w rozsądnym zakresie (120–1500 ms)', [0, 10, 15, 20, 25].every((s) => at(s) >= 120 && at(s) <= 1500));
+}
+
 // 4. Dźwięk (core/sound.js) na atrapie Web Audio
 class FakeParam {
   value = 0;
@@ -98,7 +122,9 @@ class FakeAudioContext {
   createBiquadFilter() {
     return fakeNode({ type: '', frequency: new FakeParam(), Q: new FakeParam() });
   }
+  oscillators = 0;
   createOscillator() {
+    this.oscillators += 1;
     return fakeNode({ type: '', frequency: new FakeParam() });
   }
   createBufferSource() {
@@ -137,19 +163,48 @@ check(
   `jest ${fakeAudioSession.type}`,
 );
 
-// Kontekst wstrzymany przez system: lont nie tworzy trzasków (węzłów) w zamrożonym kontekście.
-ctx.state = 'suspended';
-const sourcesBefore = ctx.bufferSources;
-const stopFuse = sound.startFuse();
-await wait(400);
-const createdWhileSuspended = ctx.bufferSources - sourcesBefore;
-check('wstrzymany kontekst: tylko źródło syku, bez trzasków', createdWhileSuspended === 1, `źródeł ${createdWhileSuspended}`);
+// Pikanie: co 100 ms (atrapa tempa), pierwszy pisk od razu po starcie.
+if (typeof sound.startBeeping !== 'function') {
+  check('startBeeping istnieje', false, 'brak eksportu w core/sound.js');
+} else {
+  const beepsBefore = ctx.oscillators;
+  const stopBeeping = sound.startBeeping(() => 100);
+  await wait(30);
+  check('pierwszy pisk od razu po starcie', ctx.oscillators - beepsBefore >= 1, `pisków ${ctx.oscillators - beepsBefore}`);
+  await wait(500);
+  const beepsRunning = ctx.oscillators - beepsBefore;
+  check('ok. 6 pisków w 0,5 s przy tempie 100 ms', beepsRunning >= 4 && beepsRunning <= 9, `pisków ${beepsRunning}`);
 
-// Po wznowieniu trzaski wracają (pętla nie zginęła).
-ctx.state = 'running';
-await wait(500);
-check('po wznowieniu trzaski wracają', ctx.bufferSources - sourcesBefore > 1, `źródeł ${ctx.bufferSources - sourcesBefore}`);
-stopFuse();
+  // Kontekst wstrzymany przez system: żadnych nowych pisków (węzłów) w zamrożonym kontekście.
+  ctx.state = 'suspended';
+  const beepsAtSuspend = ctx.oscillators;
+  await wait(400);
+  check('wstrzymany kontekst: bez nowych pisków', ctx.oscillators === beepsAtSuspend, `nowych ${ctx.oscillators - beepsAtSuspend}`);
+
+  // Po wznowieniu pikanie wraca (pętla nie zginęła), bez zaległej serii naraz.
+  ctx.state = 'running';
+  await wait(350);
+  const afterResume = ctx.oscillators - beepsAtSuspend;
+  check('po wznowieniu pikanie wraca bez serii zaległych', afterResume >= 2 && afterResume <= 6, `pisków ${afterResume}`);
+
+  // Zatrzymanie: cisza i wielokrotne wywołanie bez błędu.
+  stopBeeping();
+  stopBeeping();
+  const beepsAtStop = ctx.oscillators;
+  await wait(300);
+  check('po zatrzymaniu brak pisków', ctx.oscillators === beepsAtStop, `nowych ${ctx.oscillators - beepsAtStop}`);
+
+  // Tempo zależy od czasu od startu: atrapa dostaje rosnące wartości „elapsed”.
+  const asked = [];
+  const stopProbe = sound.startBeeping((elapsedMs) => {
+    asked.push(elapsedMs);
+    return 100;
+  });
+  await wait(350);
+  stopProbe();
+  const increasing = asked.length >= 3 && asked.every((v, i) => i === 0 || v > asked[i - 1]) && asked[0] === 0;
+  check('tempo pytane o rosnący czas od startu (od 0)', increasing, `wartości ${asked.slice(0, 5).join(', ')}`);
+}
 
 let failed = 0;
 for (const { name, ok, details } of results) {

@@ -1,5 +1,5 @@
 /**
- * Gra „Bomba” — kategoria z puli Ping-ponga, syczący lont i wybuch po ukrytym,
+ * Gra „Bomba” — kategoria z puli Ping-ponga, pikająca bomba i wybuch po ukrytym,
  * losowym czasie (FUSE_MIN_MS–FUSE_MAX_MS). Gracze w kręgu po kolei wymieniają
  * rzeczy z kategorii; kto mówił przy wybuchu, odpada. Bez punktów i bez listy
  * odpadniętych — po wybuchu tylko „Następna runda” z nową kategorią.
@@ -7,7 +7,7 @@
  * Fazy: loading → load-error | ready → burning → exploded → ready …
  * Okno „Zakończyć grę?” to nakładka (state.confirmDialog) nad bieżącą fazą.
  *
- * Runda jest przerywana (lont gaśnie, wraca ekran kategorii), gdy:
+ * Runda jest przerywana (pikanie milknie, wraca ekran kategorii), gdy:
  *  - ktoś dotknie „Przerwij rundę”,
  *  - aplikacja zejdzie w tło (blokada ekranu, inna aplikacja) — żeby bomba nie
  *    wybuchła w kieszeni,
@@ -20,10 +20,10 @@ import { drawNext, hasOther, redraw } from '../../core/content-pool.js';
 import { SCREEN_CHANGE_GUARD_MS, clear, clearTapGuard, guardTaps } from '../../core/dom.js';
 import { getLanguage, t } from '../../core/i18n.js';
 import { vibrate } from '../../core/native.js';
-import { playExplosion, startFuse, stopAllSounds, unlockAudio } from '../../core/sound.js';
+import { playExplosion, startBeeping, stopAllSounds, unlockAudio } from '../../core/sound.js';
 import { releaseWakeLock, requestWakeLock } from '../../core/wake-lock.js';
 import { renderLoadErrorScreen, renderLoadingScreen } from '../../components/content-status.js';
-import { FUSE_MAX_MS, FUSE_MIN_MS, pickFuseDuration, refreshUsedKeys } from './engine.js';
+import { FUSE_MAX_MS, FUSE_MIN_MS, beepIntervalAt, pickFuseDuration, refreshUsedKeys } from './engine.js';
 import {
   createExitFooter,
   ensureStyles,
@@ -233,7 +233,7 @@ function redrawCategory() {
 }
 
 /**
- * „Start”: odblokowanie dźwięku (wymaga gestu), syk lontu i ukryty timer wybuchu.
+ * „Start”: odblokowanie dźwięku (wymaga gestu), pikanie (coraz szybsze, od 25 s stałe) i ukryty timer wybuchu.
  * Drugie dotknięcie nic nie robi, bo faza jest już inna niż „ready”.
  */
 function startRound() {
@@ -243,13 +243,13 @@ function startRound() {
 
   unlockAudio();
   state.phase = 'burning';
-  state.stopFuse = startFuse();
+  state.stopFuse = startBeeping(beepIntervalAt);
   state.fuseTimer = window.setTimeout(explode, pickFuseDuration());
   void requestWakeLock();
   renderState();
 }
 
-/** Gasi lont: zatrzymuje timer wybuchu i syk (bez zmiany fazy). */
+/** Gasi lont: zatrzymuje timer wybuchu i pikanie (bez zmiany fazy). */
 function extinguishFuse() {
   if (!state) {
     return;
@@ -264,7 +264,7 @@ function extinguishFuse() {
   }
 }
 
-/** Przerwanie rundy: lont gaśnie, wraca ekran tej samej kategorii. */
+/** Przerwanie rundy: pikanie milknie, wraca ekran tej samej kategorii. */
 function cancelRound() {
   if (!state || state.phase !== 'burning') {
     return;
@@ -316,7 +316,7 @@ function setHubHeaderHidden(hidden) {
 
 /**
  * Okno „Zakończyć grę?” (przycisk w grze albo gest „wstecz”).
- * Trwająca runda jest najpierw przerywana, żeby lont nie syczał pod oknem.
+ * Trwająca runda jest najpierw przerywana, żeby bomba nie pikała pod oknem.
  * @param {{onCancel?: () => void}} [options]
  */
 function requestExit({ onCancel } = {}) {
