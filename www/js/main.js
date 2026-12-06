@@ -5,6 +5,7 @@
 import { getGameById, getGameTranslationKeys } from './core/games-registry.js';
 import { checkTranslations, init as initI18n, onLanguageChange, t } from './core/i18n.js';
 import { onSystemBack } from './core/native.js';
+import { registerOfflineSupport } from './core/offline.js';
 import {
   handleSystemBack,
   initRouter,
@@ -82,6 +83,10 @@ async function start() {
   applyStaticTexts();
   navigate('home', {}, { reset: true });
 }
+
+// Praca bez internetu (wersja webowa): niezależnie od startu, żeby zadziałała
+// nawet wtedy, gdy samo uruchomienie się nie uda.
+registerOfflineSupport();
 
 start().catch((error) => {
   console.error('Błąd uruchamiania aplikacji:', error);
