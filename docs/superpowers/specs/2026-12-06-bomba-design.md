@@ -29,7 +29,7 @@ Wampir na razie nie pasuje stylistycznie, więc znika z menu, ale jego kod zosta
 - Dźwięki generowane w kodzie przez Web Audio API (`www/js/core/sound.js`): lont = przefiltrowany szum z losowymi trzaskami, stała głośność (bez przyspieszania, żeby nie zdradzać końca); wybuch = niski szum z opadającym filtrem i obwiednią. Zero plików audio, zero zależności. Kontekst audio odblokowany dotknięciem „Start”.
 - Blokada wygaszania ekranu w trakcie rundy (`core/wake-lock.js`), wibracja przy wybuchu (`core/native.js`).
 - Kategorie losowane przez `core/content-pool.js` bez powtórek w sesji, tak jak w Ping-pongu.
-- Wygląd: istniejąca czcionka Barlow Condensed (bez nowych plików czcionek), akcent bursztynowy (ok. #ffb547, kontrast ≥ 4,5:1 na tle aplikacji); kolory pochodne z `var(--color-accent)`.
+- Wygląd: istniejąca czcionka Barlow Condensed (bez nowych plików czcionek), akcent żółty jak iskra lontu (#ffd23f; bursztyn #ffb347 jest już kolorem HUB-a), kontrast ≥ 4,5:1 na tle aplikacji; kolory pochodne z `var(--color-accent)`.
 - Wyjście z rundy: przycisk wstecz / „Zakończ grę” zatrzymuje dźwięk i timer (unmount sprząta wszystko).
 
 ## Wampir
