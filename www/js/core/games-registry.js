@@ -19,7 +19,10 @@ import { defineGame } from './game-contract.js';
 import guessNumberGame from '../games/guess-number/index.js';
 import revolverGame from '../games/revolver/index.js';
 import duelGame from '../games/duel/index.js';
-import sectGame from '../games/sect/index.js';
+// Wampir (id: sect) jest ukryty w HUB-ie od 2026-12-06 — nie pasuje do stylistyki
+// pozostałych gier. Kod, tłumaczenia i testy zostają. Przywrócenie: odkomentuj
+// import poniżej i dopisz `sectGame` do tablicy RAW_GAMES.
+// import sectGame from '../games/sect/index.js';
 
 // --- LISTA GIER -------------------------------------------------------------
 // Kolejność na liście = kolejność kart na ekranie głównym.
@@ -27,7 +30,6 @@ const RAW_GAMES = [
   guessNumberGame,
   revolverGame,
   duelGame,
-  sectGame,
 ];
 
 const seenIds = new Set();
