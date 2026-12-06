@@ -45,9 +45,10 @@ Identyfikatory i klucze tłumaczeń są historyczne i NIE zmieniają się przy z
 - Przed zakończeniem zadania: node --check (jeśli Node dostępny), skrypty testowe logiki (node tools/test-content-pool.mjs, node tools/test-bomb.mjs, node tools/test-vampire.mjs), window.__i18nCheck(), a jeśli jest narzędzie przeglądarki, ręczne przejście ścieżki gry (node tools/serve.mjs, http://127.0.0.1:5510/).
 - Po zmianach w www/ dla APK: npx cap sync android (lokalnie) albo nowy tag apk-N (Actions).
 
-## Wygląd (stan po nocy 2026-11-19)
+## Wygląd (stan po nocy 2026-11-19, motyw ciemnego seledynu)
+- Tło #091b18, powierzchnie #13302b, akcent HUB-a #ffc466; przyciemnienie pod oknami dialogowymi rgba(2, 10, 8, 0.8).
 - Czcionki: HUB Baloo 2, Na oko Nunito, W pół słowa Patrick Hand, Ping-pong i Bomba Barlow Condensed, Wampir Cinzel (nagłówki) + EB Garamond (narracja, przyciski). Tylko latin + latin-ext, maks. 2 wagi na rodzinę, łącznie ok. 450 KB. Nowa czcionka musi przejść test „Zażółć gęślą jaźń" (Fredoka i Lilita One odpadły: brak ą ę ż i innych).
-- Tekst ciągły w czcionce systemowej. Akcenty: Na oko #5cc8ff, W pół słowa #ff8f5e, Ping-pong #b8f04a, Bomba #ffd23f (nie bursztyn HUB-a #ffb347), Wampir #e8606c + bordo #9b1b30 na głównych przyciskach; kontrast min. 4,5:1. Kolory pochodne liczyć z var(--color-accent), nie wpisywać na stałe.
+- Tekst ciągły w czcionce systemowej. Akcenty: Na oko #5cc8ff, W pół słowa #ff8f5e, Ping-pong #b8f04a, Bomba #ffd23f (cytrynowa, inna niż akcent HUB-a), Wampir #ff7f8a + bordo #9b1b30 na głównych przyciskach; kontrast min. 4,5:1. Kolory pochodne liczyć z var(--color-accent), nie wpisywać na stałe.
 
 ## Plany (nie wdrażaj bez polecenia)
 Wersja premium (płatne paczki treści, klucze licencyjne), dodatkowe języki, service worker dla wersji webowej, publikacja w Google Play, polityka prywatności, ostateczna nazwa aplikacji (robocza: „Gry Towarzyskie").
