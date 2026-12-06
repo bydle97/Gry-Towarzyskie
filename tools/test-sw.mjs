@@ -12,6 +12,8 @@
  *     „standalone”, kolorami motywu i ikonami 192 i 512 px (także „maskable”),
  *     które istnieją i mają zadeklarowane rozmiary.
  *  3. index.html wskazuje manifest i ikonę dla iPhone'a, a pliki istnieją.
+ *  4. www/js/core/install.js: rozpoznanie telefonu (iPhone/iPad, Android, inne)
+ *     i ukrywanie instrukcji instalacji w APK oraz w zainstalowanej aplikacji.
  *
  * Kod wyjścia: 0 = wszystko w porządku, 1 = znaleziono błąd.
  */
@@ -109,6 +111,36 @@ check(
   Boolean(touchIcon) && existsSync(new URL(touchIcon, WWW)) && pngSize(new URL(touchIcon, WWW)) === '180x180',
   touchIcon ?? 'brak',
 );
+
+// 4. Instrukcja instalacji (www/js/core/install.js): dla jakiego telefonu i kiedy ją pokazać
+let install = null;
+try {
+  install = await import(new URL('js/core/install.js', WWW).href);
+} catch (error) {
+  check('www/js/core/install.js istnieje', false, error.code ?? error.message);
+}
+
+if (install) {
+  const UA = {
+    iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+    ipadOld: 'Mozilla/5.0 (iPad; CPU OS 12_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.1 Mobile/15E148 Safari/604.1',
+    ipadOS: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+    android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
+    windows: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+  };
+  const platform = install.detectPlatform;
+  check('iPhone → ios', platform(UA.iphone, 5) === 'ios');
+  check('starszy iPad → ios', platform(UA.ipadOld, 5) === 'ios');
+  check('iPad z iPadOS (udaje Maca, ma dotyk) → ios', platform(UA.ipadOS, 5) === 'ios');
+  check('Mac bez dotyku → other', platform(UA.ipadOS, 0) === 'other');
+  check('Android → android', platform(UA.android, 5) === 'android');
+  check('Windows → other', platform(UA.windows, 0) === 'other');
+
+  const show = install.shouldShowInstallHelp;
+  check('przeglądarka (nie zainstalowana) → pokaż', show({ native: false, standalone: false }) === true);
+  check('zainstalowana aplikacja (standalone) → ukryj', show({ native: false, standalone: true }) === false);
+  check('APK → ukryj', show({ native: true, standalone: false }) === false);
+}
 
 let failed = 0;
 for (const { name, ok, details } of results) {

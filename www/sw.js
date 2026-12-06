@@ -13,7 +13,7 @@
  */
 
 // <generated> — lista plików i wersja: node tools/update-sw.mjs (nie edytuj ręcznie)
-const CACHE_VERSION = '7b23626ae28a';
+const CACHE_VERSION = '05a29e70c823';
 const PRECACHE = [
   'css/base.css',
   'css/components.css',
@@ -58,6 +58,7 @@ const PRECACHE = [
   'icons/icon-maskable-512.png',
   'index.html',
   'js/components/content-status.js',
+  'js/components/install-help.js',
   'js/components/language-switcher.js',
   'js/components/player-list-editor.js',
   'js/components/team-setup.js',
@@ -69,6 +70,7 @@ const PRECACHE = [
   'js/core/game-contract.js',
   'js/core/games-registry.js',
   'js/core/i18n.js',
+  'js/core/install.js',
   'js/core/languages.js',
   'js/core/native.js',
   'js/core/offline.js',

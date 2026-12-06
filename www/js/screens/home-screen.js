@@ -12,6 +12,8 @@ import { formatPlayersRange } from '../core/format.js';
 import { getAllGames } from '../core/games-registry.js';
 import { navigate } from '../core/router.js';
 import { getPlayerNames } from '../core/session.js';
+import { isNative } from '../core/native.js';
+import { createInstallHelp } from '../components/install-help.js';
 import { createLanguageSwitcher } from '../components/language-switcher.js';
 import { mountPlayerListEditor } from '../components/player-list-editor.js';
 
@@ -28,6 +30,12 @@ export function renderHomeScreen({ container }) {
     playersRoot,
     gamesRoot,
   );
+
+  // Instrukcja instalacji (PWA) — tylko w zwykłej przeglądarce.
+  const installHelp = createInstallHelp({ native: isNative() });
+  if (installHelp) {
+    container.append(installHelp);
+  }
 
   mountPlayerListEditor({
     container: playersRoot,

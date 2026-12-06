@@ -129,6 +129,39 @@
   font-weight: 700;
 }
 
+/* Zwijana instrukcja instalacji (components/install-help.js). */
+.install-help {
+  gap: var(--space-2);
+}
+
+.install-help__summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.install-help[open] .install-help__summary {
+  margin-bottom: var(--space-2);
+}
+
+.install-help__subtitle {
+  margin-top: var(--space-2);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.install-help__steps {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.install-help__intro,
+.install-help__note {
+  color: var(--color-text-muted);
+}
+
 .stepper {
   display: flex;
   align-items: center;
