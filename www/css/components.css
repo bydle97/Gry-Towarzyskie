@@ -15,6 +15,7 @@
   font-size: 1rem;
   font-weight: 600;
   text-align: center;
+  text-decoration: none; /* także dla linków wyglądających jak przycisk */
   white-space: normal;
   overflow-wrap: anywhere;
   transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
@@ -618,3 +619,13 @@
   font-size: 1.1rem;
 }
 
+/* Panel „Postaw kawę” (components/support-button.js). */
+.support-panel {
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.support-panel__note {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

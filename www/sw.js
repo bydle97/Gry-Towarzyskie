@@ -13,7 +13,7 @@
  */
 
 // <generated> — lista plików i wersja: node tools/update-sw.mjs (nie edytuj ręcznie)
-const CACHE_VERSION = '05a29e70c823';
+const CACHE_VERSION = 'baf533edd36b';
 const PRECACHE = [
   'css/base.css',
   'css/components.css',
@@ -61,6 +61,7 @@ const PRECACHE = [
   'js/components/install-help.js',
   'js/components/language-switcher.js',
   'js/components/player-list-editor.js',
+  'js/components/support-button.js',
   'js/components/team-setup.js',
   'js/core/content-loader.js',
   'js/core/content-pool.js',
@@ -78,6 +79,7 @@ const PRECACHE = [
   'js/core/router.js',
   'js/core/session.js',
   'js/core/sound.js',
+  'js/core/support.js',
   'js/core/wake-lock.js',
   'js/games/bomb/engine.js',
   'js/games/bomb/index.js',

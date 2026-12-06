@@ -27,6 +27,10 @@
   "install.android.1": "Tap the ⋮ menu in the top right corner of Chrome.",
   "install.android.2": "Choose “Install app” or “Add to Home screen”.",
   "install.after": "From then on, start the game from the icon on your home screen. It works in airplane mode too.",
+  "support.aria": "Support the author",
+  "support.text": "Enjoying the games? You can support their development with a coffee.",
+  "support.button": "☕ Buy a coffee",
+  "support.note": "This opens the buycoffee.to website (internet needed).",
 
   "router.missingTitle": "Screen unavailable",
   "router.missingHeading": "This screen is unavailable",
