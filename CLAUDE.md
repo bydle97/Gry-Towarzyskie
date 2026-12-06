@@ -6,7 +6,7 @@ Zbiór gier towarzyskich na jednym telefonie (telefon krąży między graczami a
 ## Struktura
 - www/index.html, www/css/, www/js/, www/data/<kod języka>/ (treść gier), www/locales/<kod>.json (teksty interfejsu), www/fonts/ (lokalne czcionki woff2, OFL, opis w www/fonts/LICENSES.md).
 - www/css/: base, layout, components, fonts.css (@font-face i zmienne --font-*), themes.css (motyw per gra: czcionka i --color-accent według body[data-game], ustawianego przez router; wygląd HUB-a).
-- www/js/core/: router (historia, handleSystemBack), session, random, content-pool, content-loader, i18n, languages, game-contract, games-registry, game-api, dom (el, guardTaps), format, wake-lock (Wake Lock API, w APK natywnie), native (Capacitor: przycisk wstecz, wibracje, KeepAwake; w przeglądarce no-op), sound (dźwięki generowane przez Web Audio, bez plików audio; unlockAudio() w obsłudze dotknięcia).
+- www/js/core/: router (historia, handleSystemBack), session, random, content-pool, content-loader, i18n, languages, game-contract, games-registry, game-api, dom (el, guardTaps), format, wake-lock (Wake Lock API, w APK natywnie), native (Capacitor: przycisk wstecz, wibracje, KeepAwake; w przeglądarce no-op), sound (dźwięki generowane przez Web Audio, bez plików audio; unlockAudio() w obsłudze dotknięcia; ustawia navigator.audioSession.type = 'playback', żeby na iPhonie grało mimo trybu cichego).
 - www/js/vendor/native-bridge.js: kopia @capacitor/core (registerPlugin bez bundlera). Nie edytować ręcznie; po aktualizacji Capacitora: node tools/update-native-bridge.mjs.
 - www/js/startup-check.js: zwykły skrypt z komunikatem przy otwarciu z file://.
 - www/js/components/: player-list-editor, team-setup, content-status, language-switcher i inne wspólne komponenty.

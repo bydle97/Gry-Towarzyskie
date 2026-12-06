@@ -24,6 +24,8 @@ const NOISE_SECONDS = 2;
  * Tworzy (raz) i wznawia kontekst audio. Wołać w obsłudze dotknięcia.
  */
 export function unlockAudio() {
+  useLoudAudioSession();
+
   try {
     if (!context) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -40,6 +42,24 @@ export function unlockAudio() {
   } catch (error) {
     console.warn('[sound] Web Audio niedostępne:', error);
     context = null;
+  }
+}
+
+/**
+ * iPhone (Safari): domyślnie Web Audio milknie, gdy telefon jest w trybie cichym.
+ * Typ sesji „playback” (Audio Session API) traktuje dźwięk gry jak odtwarzacz,
+ * więc gra mimo przełącznika wyciszenia. Skutek uboczny: może wstrzymać muzykę
+ * grającą w tle z innej aplikacji. Przeglądarki bez tego API po prostu to pomijają.
+ */
+function useLoudAudioSession() {
+  try {
+    const session = window.navigator?.audioSession;
+
+    if (session && session.type !== 'playback') {
+      session.type = 'playback';
+    }
+  } catch {
+    // API niedostępne albo zablokowane — dźwięk działa jak dotąd
   }
 }
 

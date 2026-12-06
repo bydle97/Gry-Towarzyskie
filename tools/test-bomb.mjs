@@ -114,7 +114,13 @@ class FakeAudioContext {
   }
 }
 
-globalThis.window = { AudioContext: FakeAudioContext, setTimeout, clearTimeout };
+const fakeAudioSession = { type: 'auto' };
+globalThis.window = {
+  AudioContext: FakeAudioContext,
+  setTimeout,
+  clearTimeout,
+  navigator: { audioSession: fakeAudioSession },
+};
 const sound = await import(new URL('www/js/core/sound.js', ROOT).href);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -124,6 +130,11 @@ check(
   'unlockAudio() wznawia kontekst w stanie „interrupted”',
   ctx !== null && ctx.resumeCalls === 1 && ctx.state === 'running',
   `resume: ${ctx?.resumeCalls}, stan: ${ctx?.state}`,
+);
+check(
+  'unlockAudio() ustawia audioSession.type = „playback” (iPhone: dźwięk mimo trybu cichego)',
+  fakeAudioSession.type === 'playback',
+  `jest ${fakeAudioSession.type}`,
 );
 
 // Kontekst wstrzymany przez system: lont nie tworzy trzasków (węzłów) w zamrożonym kontekście.
