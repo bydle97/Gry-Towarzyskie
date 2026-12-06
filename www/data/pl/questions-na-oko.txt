@@ -1,36 +1,125 @@
 # Pytania do gry "Na oko".
 #
 # Jak dodać pytanie: dopisz jedną linię w formacie:
-#   Pytanie | odpowiedź | jednostka
-# - odpowiedź to liczba całkowita (może być ujemna),
+#   Pytanie | odpowiedź | jednostka | ciekawostka
+# - odpowiedź to liczba całkowita (może być ujemna), bez przecinków i kropek,
 # - jednostka jest opcjonalna, np. "jaj", "km"; możesz ją pominąć,
-# - pytanie NIE MOŻE zawierać znaku | (kreska rozdziela pola),
+# - ciekawostka jest opcjonalna: kilka zdań czytanych po odpowiedzi
+#   (np. o którą rzekę chodziło); bez jednostki zostaw puste pole: "| 1893 | | Ciekawostka",
+# - pytanie i ciekawostka NIE MOGĄ zawierać znaku | (kreska rozdziela pola),
 # - spacje wokół znaku | są ignorowane,
 # - puste linie oraz linie zaczynające się od # są ignorowane,
 # - duplikaty (bez rozróżniania wielkości liter) są pomijane,
 # - kolejność w pliku nie ma znaczenia.
+# - odpowiedzi sprawdzaj w źródłach; unikaj faktów, które się zmieniają.
 
+# Historia wynalazków i pierwszych razów
 
+W którym roku skonstruowano pierwszy samodzielny toster elektryczny? | 1893 | | Był to Eclipse angielskiej firmy Crompton & Co. Przez lata w internecie krążyła zmyślona historia, że toster wynalazł Szkot Alan MacMasters. Wymyślili ją w 2012 roku studenci, dopisując kolegę do Wikipedii.
+W którym roku wysłano pierwszą wiadomość SMS w historii? | 1992 | | 3 grudnia 1992 roku inżynier Neil Papworth wysłał z komputera na telefon życzenia „Merry Christmas”.
+W którym roku zainstalowano bankomat uznawany za pierwszy na świecie? | 1967 | | Stanął przy oddziale banku Barclays w Enfield pod Londynem. Pierwszą gotówkę wypłacił z niego aktor Reg Varney.
+W którym roku otwarto pierwsze publiczne akwarium na świecie? | 1853 | | Był to Fish House w londyńskim zoo w Regent's Park.
+W którym roku zbudowano pierwszy prototyp myszy komputerowej? | 1964 | | Było to drewniane pudełko z dwoma kółkami, zbudowane według pomysłu Douglasa Engelbarta.
+W którym roku wystrzelono Sputnika 1, pierwszego sztucznego satelitę Ziemi? | 1957 | | Start odbył się 4 października 1957 roku. Satelita nadawał charakterystyczne „bip-bip” i krążył wokół Ziemi około trzech miesięcy.
+W którym roku uruchomiono pierwszą pasażerską kolej parową na świecie? | 1825 | | Była to linia Stockton–Darlington w Anglii, a pociąg prowadziła lokomotywa Locomotion No. 1 George'a Stephensona.
+W którym roku Louis-Sébastien Lenormand wykonał pierwszy odnotowany publiczny skok ze spadochronem? | 1783 | | Skoczył z wieży obserwatorium w Montpellier. To on wymyślił słowo „parachute”.
+W którym roku powstała pierwsza kolejka górska na Coney Island w Nowym Jorku? | 1884 | | Switchback Railway jechała z prędkością około 10 km/h, a przejazd kosztował 5 centów.
+Ile minut trwała wojna brytyjsko-zanzibarska, uznawana za najkrótszą w historii? | 38 | minut | 27 sierpnia 1896 roku brytyjskie okręty ostrzelały pałac sułtana. Źródła podają od 38 do 45 minut.
+Ile lat trwała wojna stuletnia między Anglią a Francją? | 116 | lat | Mimo nazwy trwała od 1337 do 1453 roku, z długimi przerwami na rozejmy.
+Ile dni trwał najkrótszy pontyfikat w historii? | 13 | dni | Papież Urban VII został wybrany 15 września 1590 roku i zmarł na malarię 27 września, jeszcze przed koronacją.
+Ilu monarchów miała Wielka Brytania od 1707 roku, wliczając Karola III? | 13 | monarchów | Było 10 królów i 3 królowe: Anna, Wiktoria i Elżbieta II, która panowała najdłużej, ponad 70 lat.
+Ile igrzysk olimpijskich, letnich i zimowych razem, odbyło się do końca 2026 roku? | 55 | igrzysk | 30 letnich (ostatnie w Paryżu w 2024 roku) i 25 zimowych (ostatnie w Mediolanie i Cortinie d'Ampezzo w 2026 roku). Pięć igrzysk odwołano przez wojny światowe.
+Ile sonetów napisał William Szekspir? | 154 | sonety | Oprócz sonetów napisał około 38 sztuk. Dokładna liczba zależy od tego, które sztuki napisane z innymi autorami uznamy za jego.
 
-Ile jaj średnio rocznie składa kura nioska w hodowli towarowej? | 300 | jaj
-W którym roku skonstruowano pierwszy samodzielny toster elektryczny? | 1893
-Ile wysp liczy Norwegia według danych norweskiego urzędu kartograficznego? | 239057 | wysp
-W którym roku wysłano pierwszą wiadomość SMS w historii? | 1992
-W którym roku zainstalowano bankomat uznawany za pierwszy na świecie? | 1967
-W którym roku otwarto pierwsze publiczne akwarium na świecie? | 1853
-W którym roku zbudowano pierwszy prototyp myszy komputerowej? | 1964
-W którym roku wystrzelono Sputnika 1, pierwszego sztucznego satelitę Ziemi? | 1957
-Ile minut trwała wojna brytyjsko-zanzibarska, uznawana za najkrótszą w historii? | 38 | minut
-W którym roku uruchomiono pierwszą pasażerską kolej parową na świecie? | 1825
-W którym roku Louis-Sébastien Lenormand wykonał pierwszy odnotowany publiczny skok ze spadochronem? | 1783
-W którym roku powstała pierwsza kolejka górska na Coney Island w Nowym Jorku? | 1884
-Ile litrów moczu przeciętnie produkuje dorosły człowiek w ciągu 30 dni? | 45 | litrów 
-Ile centymetrów wysokości miała najwyższa ścięta choinka bożonarodzeniowa na świecie? | 6460 | centymetrów
-Ile lat miał najstarszy mężczyzna, który zdobył Mount Everest? | 80 | lat 
-Ile mieszków włosowych ma przeciętnie człowiek na całym ciele? | 5000000 | mieszków
-Ile metrów średnicy miała największa okrągła pizza na świecie? | 40 | metrów
-Ile państw należy do Afryki według klasyfikacji ONZ? | 54 | państwa
-Ile powieści i nowel opublikował Stephen King do listopada 2026 roku? | 65 | książek
-Ile haseł zawiera Wielki słownik języka polskiego PAN według stanu ze stycznia 2026 roku? | 100000 | haseł
-Jak długo trwała najdłuższa projekcja w historii festiwalu filmowego w Cannes (dokument „The War” z 2007 roku)? | 870 | minut
-W ilu filmach wystąpił Brad Pitt do listopada 2026 roku według filmografii Wikipedii? | 61 | filmów
+# Geografia
+
+Ile wysp liczy Norwegia według norweskiego urzędu kartograficznego? | 239057 | wysp | Jeśli doliczyć skalne wysepki, wychodzi ponad 320 tysięcy. Linia brzegowa Norwegii razem z wyspami ma ponad 100 tysięcy kilometrów.
+Ile wysp liczy archipelag Hawajów według oficjalnych danych stanu Hawaje? | 137 | wysp | Większość to małe wysepki i skały. Głównych wysp jest osiem, a na siedmiu z nich mieszkają ludzie.
+Ile państw leży w Afryce według ONZ? | 54 | państwa | To najwięcej ze wszystkich kontynentów. Największym państwem Afryki jest Algieria.
+Ile niepodległych państw leży w Ameryce Południowej? | 12 | państw | Największa jest Brazylia, która zajmuje prawie połowę kontynentu. Najmniejszy jest Surinam.
+Ile niepodległych państw leży w Ameryce Północnej, razem z Ameryką Środkową i Karaibami? | 23 | państwa | Oprócz Kanady, USA i Meksyku to siedem państw Ameryki Środkowej i trzynaście wyspiarskich państw Karaibów.
+Ile niepodległych państw leży w Australii i Oceanii? | 14 | państw | Najmniejszym jest Nauru, wyspa o powierzchni około 21 km². Można ją obejść w kilka godzin.
+Ile metrów wysokości ma Mount Everest według pomiaru z 2020 roku? | 8849 | m | Chiny i Nepal ogłosiły wspólnie 8848,86 m. Wcześniej oba kraje podawały różne wyniki, bo Nepal mierzył razem z czapą śniegu, a Chiny do skały.
+Ile kilometrów ma najdłuższa rzeka Europy? | 3531 | km | To Wołga, która płynie przez Rosję i wpada do Morza Kaspijskiego. Dla porównania Wisła ma nieco ponad 1000 km.
+Ile kilometrów ma najdłuższa rzeka Afryki? | 6650 | km | To Nil. Od dawna trwa spór, czy to on, czy Amazonka jest najdłuższą rzeką świata, bo wynik zależy od tego, gdzie uznamy źródło.
+Ile kilometrów ma najdłuższa rzeka Ameryki Południowej? | 6400 | km | To Amazonka. Niektóre pomiary dają jej nawet około 7000 km, czyli więcej niż Nilowi. Na pewno niesie najwięcej wody ze wszystkich rzek świata.
+Ile kilometrów ma najdłuższa rzeka Azji? | 6300 | km | To Jangcy w Chinach. Na niej stoi Zapora Trzech Przełomów, największa elektrownia wodna świata.
+Ile kilometrów ma najdłuższa rzeka Ameryki Północnej? | 3767 | km | To Missouri. Missisipi jest krótsza o zaledwie kilometr, a razem tworzą system rzeczny o długości około 6275 km.
+Ile kilometrów ma najdłuższa rzeka Australii? | 2508 | km | To Murray. Razem ze swoim dopływem Darling tworzy system o długości ponad 3600 km.
+
+# Rekordy Guinnessa
+
+Ile jaj zniosła w ciągu roku kura, która ustanowiła rekord Guinnessa? | 371 | jaj | Biała leghorn z doświadczenia na Uniwersytecie Missouri w 1979 roku zniosła je w 364 dni. Zwykła kura nioska składa około 300 jaj rocznie, czyli prawie jedno dziennie.
+Ile dni trwał najdłuższy atak kichania w historii? | 976 | dni | Brytyjka Donna Griffiths zaczęła kichać 13 stycznia 1981 roku. Pierwszy dzień bez kichania przyszedł dopiero 16 września 1983 roku.
+Ile lat trwał najdłuższy atak czkawki w historii? | 68 | lat | Amerykanin Charles Osborne czkał od 1922 do 1990 roku. Zaczęło się, gdy próbował zważyć świnię. Szacuje się, że czknął ponad 430 milionów razy.
+Ile centymetrów wzrostu miał najwyższy człowiek w historii? | 272 | cm | Robert Wadlow z USA zmarł w 1940 roku w wieku 22 lat. Najwyższy żyjący człowiek, Turek Sultan Kösen, ma 251 cm.
+Ile milimetrów wzrostu miał najniższy dorosły mężczyzna, jakiego zmierzono? | 546 | mm | Chandra Bahadur Dangi z Nepalu miał 54,6 cm. Zmierzono go w 2012 roku, gdy miał 72 lata.
+Ile lat przeżyła najstarsza osoba w historii, której wiek potwierdzono? | 122 | lata | Francuzka Jeanne Calment żyła od 1875 do 1997 roku, czyli 122 lata i 164 dni.
+Ile lat przeżyła najstarsza kotka w historii? | 38 | lat | Creme Puff z Teksasu żyła od 1967 do 2005 roku, czyli 38 lat i 3 dni.
+Ile kilogramów ważył najcięższy człowiek w historii medycyny? | 635 | kg | Amerykanin Jon Brower Minnoch tyle ważył według lekarzy, którzy przyjęli go do szpitala w 1978 roku.
+Ile centymetrów miały łącznie paznokcie u obu rąk Lee Redmond, gdy zmierzono je w 2008 roku? | 865 | cm | Amerykanka hodowała je prawie 30 lat. Najdłuższy, na kciuku, miał około 90 cm. Wszystkie połamały się w wypadku samochodowym w 2009 roku.
+Ile metrów kwadratowych miała pizza Ottavia upieczona w Rzymie w 2012 roku? | 1261 | m² | Była bezglutenowa, a nazwę dostała na cześć cesarza Oktawiana Augusta.
+Ile centymetrów wysokości miała najwyższa ścięta choinka bożonarodzeniowa na świecie? | 6460 | cm | Była to daglezja ustawiona w 1950 roku przy centrum handlowym Northgate w Seattle. Do oświetlenia jej zużyto 3600 żarówek.
+Ile lat miał najstarszy mężczyzna, który zdobył Mount Everest? | 80 | lat | Japończyk Yuichiro Miura stanął na szczycie 23 maja 2013 roku, mając 80 lat i 223 dni. Był tam już wcześniej, w wieku 70 i 75 lat.
+Ile sekund trwał rekordowy swobodny spadek Josepha Kittingera w 1960 roku? | 276 | sekund | To 4 minuty i 36 sekund. Felix Baumgartner w 2012 roku skoczył z wyższa, z 39 km, ale spadał swobodnie krócej, 4 minuty i 20 sekund.
+Jaką prędkość osiągnął najszybszy pociąg w historii? | 603 | km/h | Japoński pociąg magnetyczny ustanowił ten rekord w 2015 roku. Najszybszy pociąg na kołach, francuski TGV, osiągnął 574,8 km/h w 2007 roku. Na co dzień najszybsze pociągi pasażerskie jeżdżą w Chinach do 350 km/h.
+
+# Góry
+
+Ile metrów wysokości ma K2, drugi najwyższy szczyt świata? | 8611 | m | Leży w Karakorum na granicy Pakistanu i Chin. Zimą zdobyli go dopiero w styczniu 2021 roku Nepalczycy, jako ostatni ośmiotysięcznik.
+Ile szczytów na świecie ma ponad 8000 metrów wysokości? | 14 | szczytów | Wszystkie leżą w Himalajach i Karakorum. Pierwszy zdobył je wszystkie Reinhold Messner w 1986 roku, a drugi Polak Jerzy Kukuczka rok później.
+Ile szczytów liczy Korona Gór Polski? | 28 | szczytów | To najwyższe szczyty 28 pasm górskich Polski. Najwyższym z nich są Rysy.
+Ile metrów wysokości ma polski wierzchołek Rysów? | 2499 | m | To najwyżej położony punkt Polski. Główny wierzchołek Rysów leży po stronie słowackiej i ma 2501 m.
+Ile metrów wysokości ma Elbrus, najwyższy szczyt Europy? | 5642 | m | Leży na Kaukazie w Rosji i jest wygasłym wulkanem. Jeśli nie liczyć Kaukazu do Europy, najwyższy jest Mont Blanc, który ma około 4800 m.
+Ile metrów wysokości ma Aconcagua, najwyższy szczyt Ameryki Południowej? | 6961 | m | Leży w Andach w Argentynie. To najwyższa góra świata poza Azją.
+Ile metrów wysokości ma Kilimandżaro, najwyższy szczyt Afryki? | 5895 | m | To wulkan w Tanzanii. Lodowce na jego szczycie topnieją i według naukowców mogą zniknąć w ciągu kilku dekad.
+Ile metrów wysokości ma Denali, najwyższy szczyt Ameryki Północnej? | 6190 | m | Leży na Alasce. W 2025 roku rząd USA przywrócił mu oficjalną nazwę Mount McKinley, ale na Alasce wciąż mówi się Denali.
+Ile metrów wysokości ma Salto Ángel, najwyższy wodospad świata? | 979 | m | Leży w Wenezueli. Nazwę dostał od amerykańskiego pilota Jimmiego Angela, który w 1937 roku wylądował samolotem na płaskowyżu nad wodospadem.
+
+# Morza, jeziora i wybrzeża
+
+Ile metrów głębokości ma Głębia Challengera w Rowie Mariańskim, najgłębsze miejsce oceanów? | 10935 | m | Pomiary różnią się nawet o kilkadziesiąt metrów. Gdyby postawić tam Mount Everest, nad jego szczytem zostałyby jeszcze ponad 2 km wody.
+Ile metrów ma najgłębsze miejsce Morza Bałtyckiego? | 459 | m | To Głębia Landsort u wybrzeży Szwecji. Średnio Bałtyk ma jednak tylko około 50 metrów głębokości.
+Ile metrów głębokości ma Bajkał, najgłębsze jezioro świata? | 1642 | m | Bajkał ma ponad 25 milionów lat i mieści około 20% słodkiej wody z jezior i rzek całego świata.
+Ile państw ma dostęp do Morza Bałtyckiego? | 9 | państw | Polska, Niemcy, Dania, Szwecja, Finlandia, Rosja, Estonia, Łotwa i Litwa.
+Ile jezior liczy Finlandia według oficjalnego serwisu tego kraju? | 187888 | jezior | Większość to małe stawy. Jezior większych niż hektar jest około 57 tysięcy.
+Ile kilometrów ma linia brzegowa Kanady razem z wyspami? | 243042 | km | To najdłuższe wybrzeże świata. Inne źródła podają około 202 tysięcy km, bo wynik zależy od dokładności mapy, z której mierzymy.
+
+# Klimat
+
+Ile stopni mrozu wynosiła najniższa temperatura zmierzona na Ziemi? | 89 | stopni mrozu | Dokładnie −89,2 °C na rosyjskiej stacji Wostok na Antarktydzie, 21 lipca 1983 roku. Satelity wykazały w pobliżu nawet około −98 °C.
+Ile stopni Celsjusza wynosiła najwyższa temperatura powietrza zmierzona na Ziemi (w zaokrągleniu)? | 57 | °C | Dokładnie 56,7 °C w Dolinie Śmierci w Kalifornii, 10 lipca 1913 roku. Część klimatologów wątpi w ten pomiar.
+W którym roku zmierzono rekord upału w Polsce, który przetrwał aż do czerwca 2026 roku? | 1921 | | W Prószkowie pod Opolem było wtedy 40,2 °C. 28 czerwca 2026 roku Słubice pobiły ten rekord wynikiem 40,5 °C.
+
+# Państwa i świat
+
+Ile państw jest na świecie (stan na grudzień 2026)? | 195 | państw | To 193 członków ONZ oraz Watykan i Palestyna, które mają status obserwatora.
+Ile stref czasowych ma Rosja? | 11 | stref | Najwięcej stref czasowych ma jednak Francja, aż 12, dzięki terytoriom zamorskim rozsianym po całym świecie.
+Z iloma państwami graniczy Polska? | 7 | państw | Najdłuższą granicę mamy z Czechami, 796 km.
+Ile państw należy do Unii Europejskiej (stan na grudzień 2026)? | 27 | państw | Wielka Brytania wyszła z Unii w 2020 roku, jako pierwsze i jak dotąd jedyne państwo.
+Ile kilometrów liczy Wielki Mur Chiński razem ze wszystkimi odcinkami? | 21196 | km | Tak wyszło z oficjalnego pomiaru ogłoszonego w 2012 roku. Spora część muru już nie istnieje.
+
+# Budowle
+
+Ile metrów wysokości ma najwyższy budynek świata (stan na grudzień 2026)? | 828 | m | To Burj Khalifa w Dubaju. W Arabii Saudyjskiej powstaje Jeddah Tower, która ma przekroczyć 1000 m około 2028 roku.
+Ile metrów wysokości ma wieża Eiffla? | 330 | m | Po otwarciu w 1889 roku miała 312 m, a urosła dzięki antenom. Latem jest wyższa o kilkanaście centymetrów, bo metal rozszerza się od ciepła.
+Ile metrów wysokości ma Pałac Kultury i Nauki w Warszawie razem z iglicą? | 237 | m | Był najwyższym budynkiem w Polsce do 2022 roku, kiedy wyprzedziła go Varso Tower, która ma 310 m.
+Ile metrów wysokości ma Statua Wolności razem z cokołem? | 93 | m | Sama statua ma 46 m. Była prezentem od Francji i stanęła w Nowym Jorku w 1886 roku.
+
+# Historia i sport
+
+Ile metrów ma bieg maratoński? | 42195 | m | Tę długość ustalono na igrzyskach w Londynie w 1908 roku, żeby meta wypadła przed lożą królewską.
+Ile lat panował Ludwik XIV, król Francji? | 72 | lata | Został królem w wieku 4 lat w 1643 roku. To najdłuższe panowanie w historii Europy.
+Ile lat trwały zabory Polski? | 123 | lata | Od trzeciego rozbioru w 1795 roku do odzyskania niepodległości w 1918 roku.
+Ile szalup ratunkowych miał Titanic? | 20 | szalup | Zmieściłyby około 1178 osób, a na pokładzie było ponad 2200 ludzi.
+
+# Kosmos, nauka i gry
+
+Ile ziemskich dni trwa jedna doba na Wenus? | 243 | dni | To dłużej niż rok na Wenus, który trwa 225 dni. Wenus obraca się w drugą stronę niż Ziemia, więc Słońce wschodzi tam na zachodzie.
+Ilu ludzi chodziło po Księżycu? | 12 | osób | Wszyscy w latach 1969–1972, w misjach Apollo. Ostatni z Księżyca odleciał Eugene Cernan.
+Ile kilometrów wynosi średnia odległość Ziemi od Księżyca? | 384400 | km | Księżyc oddala się od Ziemi o około 3,8 cm rocznie.
+Ile kilometrów na sekundę pokonuje światło? | 299792 | km/s | Światło ze Słońca leci do Ziemi około 8 minut i 20 sekund.
+Ile kości ma dorosły człowiek? | 206 | kości | Noworodek ma ich nawet około 300, ale część z nich z wiekiem się zrasta.
+Ile klawiszy ma standardowy fortepian? | 88 | klawiszy | 52 białe i 36 czarnych.
+Na ile sposobów białe mogą wykonać pierwszy ruch w szachach? | 20 | ruchów | 16 ruchów pionami i 4 skoczkami. Po pierwszym ruchu obu stron na szachownicy może być już 400 różnych ustawień.
+Ile kwadratów wszystkich rozmiarów można znaleźć na szachownicy? | 204 | kwadraty | 64 pojedyncze pola, 49 kwadratów 2×2, 36 kwadratów 3×3 i tak dalej, aż do jednego kwadratu 8×8.
