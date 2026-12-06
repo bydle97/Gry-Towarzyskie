@@ -38,6 +38,14 @@ body[data-game='duel'] {
   --color-on-accent: #142100;
 }
 
+body[data-game='bomb'] {
+  /* Bomba: żółć iskry (inna niż bursztyn HUB-a), ta sama czcionka co Ping-pong. */
+  --font-game: var(--font-ping-pong);
+  --color-accent: #ffd23f;
+  --color-accent-strong: #ffe07a;
+  --color-on-accent: #2a2100;
+}
+
 body[data-game='sect'] {
   /* Wampir: krwista czerwień jako akcent tekstu, bordo na głównych przyciskach. */
   --font-game: var(--font-wampir);
@@ -71,8 +79,9 @@ body[data-game='revolver'] .details__title {
   font-size: 1.35em;
 }
 
-/* Ping-pong: kondensowana czcionka jest drobniejsza, więc przyciski nieco większe. */
-body[data-game='duel'] .button {
+/* Ping-pong i Bomba: kondensowana czcionka jest drobniejsza, więc przyciski nieco większe. */
+body[data-game='duel'] .button,
+body[data-game='bomb'] .button {
   font-size: 1.1rem;
   letter-spacing: 0.01em;
 }
@@ -136,7 +145,8 @@ body[data-game='sect'] .button--primary:active:not(:disabled) {
   font-synthesis: none;
 }
 
-.game-card[data-game='duel'] .game-card__title {
+.game-card[data-game='duel'] .game-card__title,
+.game-card[data-game='bomb'] .game-card__title {
   font-family: var(--font-ping-pong);
 }
 
@@ -171,6 +181,10 @@ body[data-game='sect'] .button--primary:active:not(:disabled) {
 
 .game-card[data-game='duel'] {
   --card-accent: #b8f04a;
+}
+
+.game-card[data-game='bomb'] {
+  --card-accent: #ffd23f;
 }
 
 .game-card[data-game='sect'] {
