@@ -21,3 +21,15 @@ export const FUSE_MAX_MS = 35000;
 export function pickFuseDuration(random = Math.random) {
   return FUSE_MIN_MS + Math.floor(random() * (FUSE_MAX_MS - FUSE_MIN_MS + 1));
 }
+
+/**
+ * Nowy obieg kategorii w partii: gdy użyto już wszystkich, zwraca nowy, pusty zbiór
+ * (kategorie mogą wracać, a „Inna kategoria” znów działa). W przeciwnym razie zwraca
+ * ten sam zbiór bez zmian.
+ * @param {Set<string>} usedKeys klucze kategorii użytych w tej partii
+ * @param {number} totalCount liczba wszystkich kategorii
+ * @returns {Set<string>}
+ */
+export function refreshUsedKeys(usedKeys, totalCount) {
+  return totalCount > 0 && usedKeys.size >= totalCount ? new Set() : usedKeys;
+}

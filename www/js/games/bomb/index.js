@@ -23,7 +23,7 @@ import { vibrate } from '../../core/native.js';
 import { playExplosion, startFuse, stopAllSounds, unlockAudio } from '../../core/sound.js';
 import { releaseWakeLock, requestWakeLock } from '../../core/wake-lock.js';
 import { renderLoadErrorScreen, renderLoadingScreen } from '../../components/content-status.js';
-import { FUSE_MAX_MS, FUSE_MIN_MS, pickFuseDuration } from './engine.js';
+import { FUSE_MAX_MS, FUSE_MIN_MS, pickFuseDuration, refreshUsedKeys } from './engine.js';
 import {
   createExitFooter,
   ensureStyles,
@@ -200,8 +200,9 @@ function drawCategory() {
   return category;
 }
 
-/** Nowa runda: nowa kategoria i ekran „ready”. */
+/** Nowa runda: nowa kategoria i ekran „ready”. Po wyczerpaniu kategorii — nowy obieg. */
 function prepareRound() {
+  state.usedCategoryKeys = refreshUsedKeys(state.usedCategoryKeys, state.categories.length);
   state.category = drawCategory() ?? '—';
   state.roundNumber += 1;
   state.phase = 'ready';

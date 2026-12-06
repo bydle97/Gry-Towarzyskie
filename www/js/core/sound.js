@@ -33,7 +33,8 @@ export function unlockAudio() {
       }
       context = new AudioContextClass();
     }
-    if (context.state === 'suspended') {
+    // „suspended” w Chrome, „interrupted” w WebKit (np. po rozmowie telefonicznej).
+    if (context.state !== 'running' && context.state !== 'closed') {
       context.resume().catch(() => {});
     }
   } catch (error) {
@@ -137,15 +138,23 @@ export function startFuse() {
         return;
       }
 
-      const t = ctx.currentTime;
-      const duration = 0.012 + Math.random() * 0.025;
-      const burst = createNoiseSource(ctx, false);
-      const burstGain = ctx.createGain();
-      burstGain.gain.setValueAtTime(0.15 + Math.random() * 0.35, t);
-      burstGain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-      burst.connect(burstGain).connect(crackleFilter);
-      burst.start(t, Math.random() * (NOISE_SECONDS - 0.1));
-      stopSource(burst, t + duration + 0.01);
+      // W zamrożonym kontekście nie tworzymy węzłów (i tak by nie zagrały),
+      // ale pętla trwa dalej, żeby trzaski wróciły po wznowieniu.
+      if (ctx.state === 'running') {
+        try {
+          const t = ctx.currentTime;
+          const duration = 0.012 + Math.random() * 0.025;
+          const burst = createNoiseSource(ctx, false);
+          const burstGain = ctx.createGain();
+          burstGain.gain.setValueAtTime(0.15 + Math.random() * 0.35, t);
+          burstGain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+          burst.connect(burstGain).connect(crackleFilter);
+          burst.start(t, Math.random() * (NOISE_SECONDS - 0.1));
+          stopSource(burst, t + duration + 0.01);
+        } catch {
+          // pojedynczy trzask się nie udał — kolejne próbujemy dalej
+        }
+      }
 
       crackleTimer = window.setTimeout(scheduleCrackle, 35 + Math.random() * 140);
     };
